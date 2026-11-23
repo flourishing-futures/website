@@ -164,7 +164,8 @@
       var imageClass = 'res-deck-card__image';
       var imageHtml = '';
       if (item.image) {
-        imageHtml = '<img src="' + item.image.src + '" decoding="async" alt="' + (item.image.alt || '') + '">';
+        imageHtml = '<img src="' + item.image.src + '" decoding="async" alt="' + (item.image.alt || '') + '">' +
+          imageCredit(item.image);
       } else {
         imageClass += ' res-deck-card__image--blue';
       }
@@ -315,7 +316,8 @@
       bodyHtml += '<p>' + item.body[j] + '</p>';
     }
     var imageHtml = item.image
-      ? '<img src="' + item.image.src + '" loading="lazy" decoding="async" alt="' + (item.image.alt || '') + '">'
+      ? '<img src="' + item.image.src + '" loading="lazy" decoding="async" alt="' + (item.image.alt || '') + '">' +
+        imageCredit(item.image)
       : '';
     var haystack = (
       item.title + ' ' + item.source + ' ' + item.body.join(' ') + ' ' +
@@ -335,6 +337,14 @@
         '</div>' +
       '</article>'
     );
+  }
+
+  // Optional attribution line laid over the image corner, for Creative
+  // Commons art that has to be credited (e.g. Better Images of AI).
+  function imageCredit(image) {
+    return image && image.credit
+      ? '<span class="res-credit">' + image.credit + '</span>'
+      : '';
   }
 
   function escAttr(s) {
