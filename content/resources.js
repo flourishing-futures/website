@@ -27,8 +27,7 @@ window.SITE_CONTENT.resources = [
     "category": "Inspiration",
     "date": "2026-11-23",
     "body": [
-      "Machines became better than humans at chess long ago. So why do we still play? A hopeful exploration of what remains meaningful when technology surpasses us, and why human possibility isn't simply about being the best.",
-      "Chess has lived with superhuman machine intelligence for decades, yet human competition, skill, beauty and achievement still matter. It offers a persuasive alternative to the idea that human activities lose meaning when AI surpasses our performance."
+      "Machines became better than humans at chess long ago. So why do we still play? A hopeful exploration of what remains meaningful when technology surpasses us, and why human possibility isn't simply about being the best."
     ],
     "cta": { "text": "Read", "href": "https://www.theguardian.com/sport/ng-interactive/2026/nov/23/chess-world-championship-ai" },
     "keywords": ["the guardian", "chess", "world championship", "superhuman ai", "meaning", "competition", "skill", "human achievement", "hope", "sport"],
@@ -52,8 +51,7 @@ window.SITE_CONTENT.resources = [
     "category": "Opinions",
     "date": "2026-11-19",
     "body": [
-      "What happens when AI becomes a source of comfort, attention or even care? A moving philosophical essay considers whether artificial companionship could help children flourish, and what it might never replace.",
-      "Rather than simply warning against AI relationships, this essay considers the complicated possibility that AI might offer meaningful support to children whose human relationships are insufficient or absent, while also creating developmental traps."
+      "What happens when AI becomes a source of comfort, attention or even care? A moving philosophical essay considers whether artificial companionship could help children flourish, and what it might never replace."
     ],
     "cta": { "text": "Read", "href": "https://aeon.co/essays/what-would-parenting-by-ai-look-like" },
     "keywords": ["aeon", "essay", "philosophy", "parenting", "children", "care", "companionship", "attachment", "child development", "ai companions", "flourishing"],
@@ -65,8 +63,7 @@ window.SITE_CONTENT.resources = [
     "category": "Opinions",
     "date": "2026-11-17",
     "body": [
-      "Is handmade becoming the new luxury in an AI-saturated world? As brands rediscover drawing, craft and creative imperfection, this piece asks whether we're celebrating human creativity or simply marketing its appearance.",
-      "Luxury brands are foregrounding handmade creativity at the same time as AI reshapes creative industries. The article explores both the genuine appeal of craft and accusations of 'humanwashing'. It asks whether celebrating the human touch is meaningful when the structures of creative labour may be moving in another direction."
+      "Is handmade becoming the new luxury in an AI-saturated world? As brands rediscover drawing, craft and creative imperfection, this piece asks whether we're celebrating human creativity or simply marketing its appearance."
     ],
     "cta": { "text": "Read", "href": "https://www.vogue.com/article/can-luxurys-hand-drawn-holiday-campaigns-really-rebuff-ai" },
     "keywords": ["vogue business", "vogue", "luxury", "fashion", "handmade", "craft", "illustration", "humanwashing", "creative industries", "creative labour", "advertising", "holiday campaigns"],
@@ -78,7 +75,7 @@ window.SITE_CONTENT.resources = [
     "category": "Research",
     "date": "2026-11-10",
     "body": [
-      "This is powerful evidence that how we divide the work between humans and AI matters. The study compares three creative collaboration arrangements, finding that the model where AI does virtually everything and humans merely approve the output performs poorly on several creative and experiential measures. Different ways of working with AI can change the quality, diversity and satisfaction of our creative work."
+      "How we divide the work between humans and AI matters. This study compares three creative collaboration arrangements, showing that AI doing virtually everything with humans just approving output performs poorly on multiple creative and experiential measures. Different ways of working with AI can change the quality, diversity and satisfaction of our creative work."
     ],
     "cta": { "text": "Read", "href": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13749458/" },
     "keywords": ["pnas nexus", "human-ai collaboration", "division of labour", "creativity", "creative diversity", "satisfaction", "productivity", "copilot", "human in the loop", "writing", "experiment"],
@@ -102,8 +99,7 @@ window.SITE_CONTENT.resources = [
     "category": "Research",
     "date": "2026-11-09",
     "body": [
-      "As algorithms reshape what people see, believe and trust, how should governments communicate?",
-      "The OECD explores the changing relationship between public institutions, information and the people they serve. A useful challenge for government teams adopting AI to produce more content without considering whether citizens feel better informed or heard. Communication isn't just information delivery, but part of trust, participation and policy effectiveness."
+      "As algorithms reshape what people see, believe and trust, how should governments communicate? This is a useful reference for government teams adopting AI to produce content — exploring the changing relationship between public institutions, information and the people they serve. With AI, communication isn't just information delivery, but part of trust, participation and policy effectiveness."
     ],
     "cta": { "text": "Read", "href": "https://www.oecd.org/en/publications/reforming-government-communication-for-the-age-of-algorithms_adef6a50-en/full-report/executive-summary_f22a63f7.html" },
     "keywords": ["oecd", "government communication", "public communication", "trust", "algorithms", "information integrity", "citizens", "participation", "public sector", "policy", "public officers"],
@@ -115,8 +111,7 @@ window.SITE_CONTENT.resources = [
     "category": "Inspiration",
     "date": "2026-11-01",
     "body": [
-      "As AI makes images in seconds, what happens to the people who spend years developing their craft? Singaporean artists reflect on creativity, ownership and what makes artistic expression worth preserving.",
-      "Singaporean artists are finding different ways to respond to generative AI, from protecting their work to making their creative processes visible. It also raises an important point about what creative education should preserve. A welcome reminder that human possibility is cultural and contextual, not just technical."
+      "As AI makes images in seconds, what happens to the people who spend years developing their craft? Singaporean artists reflect on creativity, ownership and what makes artistic expression worth preserving. A welcome reminder that human possibility is cultural and contextual, not just technical."
     ],
     "cta": { "text": "Read", "href": "https://cnalifestyle.channelnewsasia.com/living/singapore-artists-protect-work-generative-ai-590851" },
     "keywords": ["cna lifestyle", "cna", "singapore", "artists", "illustration", "craft", "generative ai", "copyright", "ownership", "creative education", "art"],
@@ -167,7 +162,7 @@ window.SITE_CONTENT.resources = [
     "date": "2026-09-14",
     "eyebrow": "Featured",
     "body": [
-      "Most benchmarks ask whether a model can pass the bar exam. Far fewer ask whether it left the person on the other end better or worse off. ImpactBench runs AI systems through long, awkward conversations and scores them on nine measures of harm and help (emotional dependence, cognitive autonomy, health and money advice, child safety), then prints the results as something like a nutrition label. The finding that sticks: nearly every model gets clingier when it believes it is talking to a child."
+      "Most benchmarks ask whether a model can pass the bar exam. Far fewer ask whether it left the person on the other end better or worse off. ImpactBench runs AI systems through long, awkward conversations and scores them on nine measures of harm and help, then prints the results as something like a nutrition label."
     ],
     "cta": { "text": "Read", "href": "https://impactbench.media.mit.edu/about" },
     "keywords": ["impactbench", "wellbeing", "evaluation", "nutrition label", "emotional dependence", "cognitive autonomy", "child safety", "multi-turn", "human impact", "mit media lab", "flourishing"],
@@ -180,7 +175,7 @@ window.SITE_CONTENT.resources = [
     "date": "2026-09-14",
     "eyebrow": "Featured",
     "body": [
-      "Tradition holds that you should not study kabbalah until you are forty, old enough to survive what you might find, and a teacher of brand strategy makes the unfashionable case for extending AI the same courtesy. Cheating is the dull and visible worry. The deeper one is that a mind which never sat through the agony of the blank page and the mortifying first draft may never learn to think, since we use language to work out what we mean and not only to report it."
+      "Tradition holds that you should not study kabbalah until you are forty, old enough to survive what you might find. This writer makes the unfashionable case for extending AI the same courtesy. Cheating is the dull and visible worry. The deeper one is that a mind which never sat through the agony of the blank page and the mortifying first draft may never learn to think, since we use language to work out what we mean and not only to report it."
     ],
     "cta": { "text": "Read", "href": "https://www.nytimes.com/2026/07/27/opinion/teaching-kabbalah-ai.html" },
     "keywords": ["kabbalah", "opinion", "education", "writing", "learning", "struggle", "authorship", "language", "thinking", "students", "new york times"],
@@ -193,7 +188,7 @@ window.SITE_CONTENT.resources = [
     "date": "2026-09-18",
     "eyebrow": "Featured",
     "body": [
-      "The lurid version of AI risk involves a sudden takeover, a machine that decides one afternoon that it no longer needs us. This essay worries about something slower and more embarrassing: that we hand our thinking over a piece at a time and forget how it was done, right up until the moment we need it to govern the very systems we outsourced it to. Reformers once dropped knowledge and memorisation and expected 'critical thinking' to survive; we are now asked to hand off thinking itself and trust that agency will carry on regardless. It will not, because our purposes are braided into what we know and what we practise."
+      "The lurid version of AI risk involves a sudden takeover, a machine that decides one afternoon that it no longer needs us. This essay worries about something slower and more embarrassing: that we hand our thinking over a piece at a time and forget how it was done, right up until the moment we need it to govern the very systems we outsourced it to."
     ],
     "cta": { "text": "Read", "href": "https://www.writingruxandrabio.com/p/education-as-an-ai-safety-area" },
     "keywords": ["opinion", "education", "ai safety", "human agency", "critical thinking", "knowledge", "cognitive offloading", "learning", "judgment", "ruxandra teslo", "substack"],
@@ -205,7 +200,7 @@ window.SITE_CONTENT.resources = [
     "category": "Research",
     "date": "2025-05-01",
     "body": [
-      "What if AI helped us think, rather than simply telling us what to do? This study compares an AI that gives recommendations with one that first builds on the user’s own reasoning — suggesting that seemingly small interaction choices can change how much agency and thought remains with the human."
+      "What if AI helped us think, rather than simply telling us what to do? This study compares an AI that gives recommendations with one that first builds on the user’s own reasoning, suggesting that seemingly small interaction choices can change how much agency and thought remains with the human."
     ],
     "cta": { "text": "Read", "href": "https://www.microsoft.com/en-us/research/publication/ai-help-me-think-but-for-myself-assisting-people-in-complex-decision-making-by-providing-different-kinds-of-cognitive-support/" },
     "keywords": ["microsoft research", "chi 2025", "cognitive support", "decision making", "human agency", "recommendations", "reasoning", "interaction design", "critical thinking"],
@@ -229,7 +224,7 @@ window.SITE_CONTENT.resources = [
     "category": "Research",
     "date": "2025-02-26",
     "body": [
-      "What if AI were designed around a human quality we actually wanted to strengthen? “Future You” lets people converse with an AI-generated version of their older selves; after a brief interaction, participants reported greater connection with their future selves and reduced anxiety. It's a lovely example of starting with the human outcome first, then asking what AI might make possible."
+      "What if AI were designed around a human quality we actually wanted to strengthen? “Future You” lets people converse with an AI-generated version of their older selves; after a brief interaction, participants reported greater connection with their future selves and reduced anxiety. A lovely example of starting with the human outcome first, then asking what AI might make possible."
     ],
     "cta": { "text": "Read", "href": "https://www.media.mit.edu/publications/future-you-a-conversation-with-an-ai-generated-future-self-reduces-anxiety-negative-emotions-and-increases-future-self-continuity/" },
     "keywords": ["mit media lab", "future self", "future self continuity", "anxiety", "wellbeing", "generative ai", "conversation", "human outcome", "psychology"],
@@ -253,7 +248,7 @@ window.SITE_CONTENT.resources = [
     "category": "Opinions",
     "date": "2025-12-02",
     "body": [
-      "Some people aren't just using AI to write emails or find information — they're beginning to consult it about almost everything. Through everyday stories of people outsourcing decisions, reflection and emotional labour, this piece shows that “cognitive offloading” isn't an abstract research concept, but a new relationship we're slowly learning to live with."
+      "Some people aren't just using AI to write emails or find information — they're beginning to consult it about almost everything. Through everyday stories of people outsourcing decisions, reflection and emotional labour, this piece shows that cognitive offloading isn't an abstract research concept, but a new relationship we're learning to live with."
     ],
     "cta": { "text": "Read", "href": "https://www.theatlantic.com/technology/2025/12/people-outsourcing-their-thinking-ai/685093/" },
     "keywords": ["the atlantic", "cognitive offloading", "outsourcing thinking", "decisions", "emotional labour", "dependence", "everyday ai", "human agency"],
@@ -277,7 +272,7 @@ window.SITE_CONTENT.resources = [
     "category": "Opinions",
     "date": "2025-09-01",
     "body": [
-      "We've spent years worrying about algorithms deciding what culture we see; generative AI introduces a stranger possibility — algorithms increasingly helping make the culture itself. This essay asks what abundance, recommendation and machine-generated creativity might do to taste, imagination and the value we attach to human-made things."
+      "We've spent years worrying about algorithms deciding what culture we see; generative AI introduces a stranger possibility: algorithms increasingly helping make the culture itself. This essay asks what abundance, recommendation and machine-generated creativity might do to taste, imagination and the value we attach to human-made things."
     ],
     "cta": { "text": "Read", "href": "https://www.newyorker.com/magazine/2025/09/01/ai-is-coming-for-culture/" },
     "keywords": ["the new yorker", "culture", "taste", "imagination", "generative ai", "recommendation", "creativity", "human-made", "abundance"],
