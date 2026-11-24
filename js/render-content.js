@@ -277,7 +277,7 @@
               '<span class="res-stream__tags-label">Browse by:</span>' +
               '<button class="res-stream__tag res-stream__tag--clear">✕ Clear all</button>' +
             '</span>';
-    var cats = ['Research', 'Opinions', 'Guides', 'Inspiration'];
+    var cats = ['Research', 'Opinions', 'Stories'];
     // Count what each category actually holds so empty ones can be dimmed and
     // made unclickable (the chip stays in the row for consistency, but reads as
     // "nothing here yet" rather than filtering to an empty grid).

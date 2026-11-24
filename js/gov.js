@@ -65,7 +65,7 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // Category → tone used by card chips and pills.
-  var TONES = { Research: 'blue', Opinions: 'pink', Guides: 'amber', Inspiration: 'violet' };
+  var TONES = { Research: 'blue', Opinions: 'pink', Stories: 'violet' };
   var MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
   /* ---------- Helpers ---------- */
@@ -873,7 +873,7 @@
 
   function pageResources() {
     var res = sortedResources();
-    var cats = ['Research', 'Opinions', 'Guides', 'Inspiration'];
+    var cats = ['Research', 'Opinions', 'Stories'];
     var lead = '';
     var t = $('.res-hero__title');
     if (t) lead = text(t).replace(/:\s*$/, '.');

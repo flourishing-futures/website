@@ -8,7 +8,12 @@
   Fields:
     title    — resource name
     source   — who published it (e.g. "MIT Media Lab"); rendered as "by …"
-    category — exactly one of: "Research" | "Opinions" | "Guides" | "Inspiration"
+    category — exactly one of:
+               "Research" — academic studies, evidence reviews, policy reports,
+                            benchmarks and technical surveys
+               "Opinions" — argued essays and op-eds; one writer making a case
+                            (not necessarily the programme's own stance)
+               "Stories"  — reporting told through real people and places
     date     — "YYYY-MM-DD"; drives ordering (newest 3 → deck)
     eyebrow  — optional small label above the title (deck cards default to
                "Featured" if omitted)
@@ -24,7 +29,7 @@ window.SITE_CONTENT.resources = [
   {
     "title": "AI Conquered Chess. What Happened Next Should Give Us Hope",
     "source": "The Guardian",
-    "category": "Inspiration",
+    "category": "Stories",
     "date": "2026-11-23",
     "body": [
       "Machines became better than humans at chess long ago. So why do we still play? A hopeful exploration of what remains meaningful when technology surpasses us, and why human possibility isn't simply about being the best."
@@ -36,7 +41,7 @@ window.SITE_CONTENT.resources = [
   {
     "title": "The Uncharted Trauma of Breaking Up with AI Companions",
     "source": "The Guardian",
-    "category": "Opinions",
+    "category": "Stories",
     "date": "2026-11-21",
     "body": [
       "When a chatbot changes or disappears, can it feel like losing someone? Through deeply personal stories, this piece explores the emotional reality of human-AI relationships and the responsibilities that come with designing them."
@@ -60,7 +65,7 @@ window.SITE_CONTENT.resources = [
   {
     "title": "Can Luxury's Hand-Drawn Holiday Campaigns Really Rebuff AI?",
     "source": "Vogue Business",
-    "category": "Opinions",
+    "category": "Stories",
     "date": "2026-11-17",
     "body": [
       "Is handmade becoming the new luxury in an AI-saturated world? As brands rediscover drawing, craft and creative imperfection, this piece asks whether we're celebrating human creativity or simply marketing its appearance."
@@ -108,7 +113,7 @@ window.SITE_CONTENT.resources = [
   {
     "title": "AI Can Make Art in Seconds – How Are Artists in Singapore Fighting to Keep Their Craft Alive?",
     "source": "CNA Lifestyle",
-    "category": "Inspiration",
+    "category": "Stories",
     "date": "2026-11-01",
     "body": [
       "As AI makes images in seconds, what happens to the people who spend years developing their craft? Singaporean artists reflect on creativity, ownership and what makes artistic expression worth preserving. A welcome reminder that human possibility is cultural and contextual, not just technical."
@@ -245,7 +250,7 @@ window.SITE_CONTENT.resources = [
   {
     "title": "The People Outsourcing Their Thinking to AI",
     "source": "The Atlantic",
-    "category": "Opinions",
+    "category": "Stories",
     "date": "2025-12-02",
     "body": [
       "Some people aren't just using AI to write emails or find information — they're beginning to consult it about almost everything. Through everyday stories of people outsourcing decisions, reflection and emotional labour, this piece shows that cognitive offloading isn't an abstract research concept, but a new relationship we're learning to live with."
