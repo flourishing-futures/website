@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <title>Floff</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="css/floff.css?v=20261101mvp2">
+</head>
+<body>
+  <!-- The whole window is transparent. Only the pieces below take clicks; the
+       Rust side makes everything else click-through (see js/shell.js). -->
+  <main class="stage" id="stage" data-side="right">
+   <!-- Home: the patch of window Floff and its card occupy. Floff sits in
+        its bottom corner (top corner when the card hangs below); the Rust
+        side moves it so Floff can go anywhere on screen. -->
+   <div class="home" id="home">
+
+    <!-- Floff's launcher, menus and activities. Sits above the character. -->
+    <section class="card" id="card" role="dialog" aria-label="Floff" hidden></section>
+
+    <!-- One-line speech bubble. -->
+    <div class="bubble" id="bubble" role="status" aria-live="polite" hidden>
+      <p class="bubble__text" id="bubbleText"></p>
+      <button class="bubble__offer" id="bubbleOffer" type="button" hidden></button>
+    </div>
+
+    <!-- The character: stacked art layers so each eel can move on its own.
+         The eels live inside .floff__den, which is clipped at the ground, so
+         they can sink into their holes and rise back out. Floats, "zzz" and
+         other props are drawn by js/floff-body.js. -->
+    <button class="floff" id="floff" type="button" aria-label="Floff. Click for a menu.">
+      <span class="floff__hit" id="floffHit" aria-hidden="true"></span>
+      <span class="floff__art" id="art" aria-hidden="true">
+        <span class="layer layer--ground"></span>
+        <span class="floff__den"><span class="floff__eels">
+          <span class="eel eel--yellow">
+            <img class="layer" src="art/eel-yellow.svg?v=20261101mvp2" alt="" draggable="false">
+            <img class="layer layer--lid" src="art/eel-yellow-lid.svg?v=20261101mvp2" alt="" draggable="false">
+            <img class="layer" src="art/eel-yellow-line.svg?v=20261101mvp2" alt="" draggable="false">
+            <span class="layer layer--eye" id="eye"></span>
+          </span>
+          <span class="eel eel--blue">
+            <img class="layer" src="art/eel-blue.svg?v=20261101mvp2" alt="" draggable="false">
+          </span>
+        </span></span>
+        <span class="floff__weed"><img class="layer layer--seaweed" src="art/seaweed.svg?v=20261101mvp2" alt="" draggable="false"></span>
+      </span>
+      <span class="floff__props" id="props" aria-hidden="true"></span>
+    </button>
+   </div>
+  </main>
+
+  <script src="art/eye.js?v=20261101mvp2"></script>
+  <script src="content/library.js?v=20261101mvp2"></script>
+  <script src="content/activities.js?v=20261101mvp2"></script>
+  <script src="js/brain.js?v=20261101mvp2"></script>
+  <script src="js/floff-body.js?v=20261101mvp2"></script>
+  <script src="js/bubble.js?v=20261101mvp2"></script>
+  <script src="js/card.js?v=20261101mvp2"></script>
+  <script src="js/shell.js?v=20261101mvp2"></script>
+</body>
+</html>

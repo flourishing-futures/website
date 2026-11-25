@@ -30,6 +30,8 @@
     'community.html': '#FFFF00',
     'drops': '#E42600',          // unlisted merch page, served extensionless at /drops
     'drops.html': '#E42600',
+    'flofffordesktop': '#0A4429',  // unlisted Floff page, served extensionless at /flofffordesktop
+    'flofffordesktop.html': '#0A4429',
   };
   var DEFAULT_COLOR = '#14110F';
   // In dark mode every page's wipe curtain is the same light brown, so the

@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/:page(about|the-lab|community|resource-centre|drops)",
+      "source": "/:page(about|the-lab|community|resource-centre|drops|flofffordesktop)",
       "destination": "/:page.html"
     }
   ]

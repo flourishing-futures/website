@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Unlisted page (for now): reachable only by direct link (flourishingfutures.io/flofffordesktop).
+       Not in the nav, the mobile menu or the Government view's page list, and
+       asks search engines not to index it. Link it from the Lab and drop the
+       robots tag when it launches. -->
+  <meta name="robots" content="noindex, nofollow">
+  <!-- Theme pre-paint: same snippet as every other page (applies the saved theme before CSS loads). -->
+  <script>(function(){try{var t,q=/[?&]style=(dark|gov)(?=&|$)/i.exec(location.search);if(q){t=q[1].toLowerCase();try{localStorage.setItem('ff-theme',t)}catch(e){}try{history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])style=[^&]*&?/i,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}}else t=localStorage.getItem('ff-theme');if(t==='dark'||t==='gov')document.documentElement.setAttribute('data-theme',t);if(t==='gov'){var l=document.createElement('link');l.id='gov-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap';document.head.appendChild(l);}}catch(e){}})();</script>
+  <title>Floff: the unintelligent assistant for your work — Flourishing Futures</title>
+  <meta name="description" content="Floff is a tiny garden eel that lives at the edge of your desktop and helps you keep doing the human things: thinking, imagining and paying attention. Not anti-AI. Definitely anti-autopilot.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="apple-touch-icon" href="img/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flourishing Futures">
+  <meta property="og:title" content="Floff: the unintelligent assistant for your work">
+  <meta property="og:description" content="A tiny garden eel at the edge of your desktop, for everything that's still worth doing yourself.">
+  <meta property="og:url" content="https://flourishingfutures.io/flofffordesktop">
+  <meta property="og:image" content="https://flourishingfutures.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/GTMaruBlack.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,400;1,6..72,500&family=Atkinson+Hyperlegible+Next:wght@300;400;500&display=swap">
+  <link rel="stylesheet" href="css/home.css?v=20261014close">
+  <link rel="stylesheet" href="css/floff-page.css?v=20261101mvp2">
+  <link rel="stylesheet" href="css/transitions.css?v=20260102theme10">
+  <link rel="stylesheet" href="css/gov.css?v=20261014close">
+  <script src="js/page-transitions.js?v=20261125floff"></script>
+</head>
+<body data-key="green" class="floff-page">
+
+  <!-- Navigation: the site's own bar, solid white, with Lab marked as home
+       (Floff is a Lab experiment). -->
+  <nav class="site-nav site-nav--solid is-white is-scrolled" id="siteNav">
+    <div class="container--wide">
+      <div class="site-nav__inner">
+        <a href="index.html" class="site-nav__brand" aria-label="Flourishing Futures — AI for Human Possibilities">
+          <img src="img/logo-wordmark.svg?v=20261006" decoding="async" alt="Flourishing Futures — AI for Human Possibility" class="site-nav__brand-img">
+        </a>
+        <ul class="site-nav__links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html" data-quip="New number, who dis?">About</a></li>
+          <li><a href="the-lab.html" class="active" data-quip="What's cooking?">Lab</a></li>
+          <li><a href="community.html" data-quip="Together we can rule the galaxy.">Community</a></li>
+          <li><a href="resource-centre.html" data-quip="Read all about it!">Insights</a></li>
+        </ul>
+        <button class="nav-burger" id="navBurger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
+          <img src="img/icon-menu.svg?v=20261006" alt="" aria-hidden="true" class="nav-burger__icon nav-burger__icon--menu">
+          <img src="img/icon-close.svg?v=20261006" alt="" aria-hidden="true" class="nav-burger__icon nav-burger__icon--close">
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <nav class="mobile-menu__links" aria-label="Site">
+      <a href="index.html">home</a>
+      <a href="about.html">about</a>
+      <a href="the-lab.html" class="active">lab</a>
+      <a href="community.html">community</a>
+      <a href="resource-centre.html">insights</a>
+    </nav>
+  </div>
+
+  <main>
+
+  <!-- ================================================================
+       THE DESKTOP. One screen-tall stage stays put (position: sticky)
+       while the chapters scroll over it as ordinary page content:
+         .ffd__wall    wallpaper (behind everything)
+         .ffd__content the chapters: real text, styled as desktop windows
+         .ffd__chrome  menu bar, dock, notifications and Floff itself
+                       (in front, so windows slide under them)
+       When the last chapter ends the whole desktop scrolls away, and
+       "Beyond Floff" follows as a normal section. js/floff-page.js runs
+       the chapters: wallpaper, dock, Floff's cues and unlocks.
+       ================================================================ -->
+  <div class="ffd" id="desktop" data-chapter="wake">
+
+    <div class="ffd__wall" aria-hidden="true">
+      <span class="ffd__sweep ffd__sweep--1"></span>
+      <span class="ffd__sweep ffd__sweep--2"></span>
+      <span class="ffd__sweep ffd__sweep--3"></span>
+      <span class="ffd__doodle"></span>
+      <span class="ffd__night"></span>
+    </div>
+
+    <div class="ffd__chrome">
+      <!-- Menu bar: our own, not the Mac's. The Floff icon on the right opens
+           the same tray menu the app has (in the "can't see" chapter). -->
+      <div class="ffd-menubar">
+        <span class="ffd-menubar__left" aria-hidden="true">
+          <img class="ffd-menubar__mark" src="img/floff/ff-mark.png?v=20261101mvp" width="22" height="22" alt="">
+          <b>Floff</b><span>File</span><span>Edit</span><span>View</span><span>Window</span><span>Help</span>
+        </span>
+        <span class="ffd-menubar__right">
+          <button class="ffd-tray" id="ffdTray" type="button" aria-expanded="false" aria-controls="ffdTrayMenu" aria-label="Floff's menu-bar menu">
+            <img src="img/floff/ff-mark.png?v=20261101mvp" width="22" height="22" alt="">
+          </button>
+          <time class="ffd-menubar__clock" id="ffdClock" aria-hidden="true"></time>
+        </span>
+      </div>
+
+      <!-- Floff's tray menu, with the app's own labels. Illustrative: the
+           privacy table in that chapter says the same thing in words. -->
+      <div class="ffd-traymenu" id="ffdTrayMenu" hidden aria-hidden="true">
+        <p>Hide Floff</p>
+        <p class="has-sub">Quiet time</p>
+        <p class="has-sub">Chattiness</p>
+        <hr>
+        <p class="is-open has-sub">What Floff notices</p>
+        <ul>
+          <li class="is-on">When calls end</li>
+          <li class="is-on">Copying out of AI apps</li>
+          <li>Claude Code moments</li>
+        </ul>
+        <p>Start Floff at login</p>
+        <hr>
+        <p>About Floff</p>
+        <p>Quit Floff</p>
+      </div>
+
+      <!-- Notification banners: how the page tells you Floff has learnt
+           something new. Page copy, never Floff's own lines. -->
+      <div class="ffd-notes" id="ffdNotes" aria-live="polite"></div>
+
+      <!-- The dock doubles as the page's chapter navigation. -->
+      <nav class="ffd-dock" aria-label="Chapters">
+        <a class="ffd-dock__app" href="#ch-wake" data-chapter="wake"><span class="ffd-dock__label">Good morning</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#FFCC00"/><circle cx="24" cy="25" r="8" fill="#E42600"/><path d="M24 9v5M24 36v5M8 25h5M35 25h5M13 14l3.5 3.5M31.5 32.5L35 36M13 36l3.5-3.5M31.5 17.5L35 14" stroke="#E42600" stroke-width="3" stroke-linecap="round"/></svg></a>
+        <a class="ffd-dock__app" href="#ch-challenge" data-chapter="challenge"><span class="ffd-dock__label">The challenge</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#F3F3F3"/><path d="M14 9h14l7 7v23H14z" fill="#fff" stroke="#1B1B1B" stroke-width="2"/><path d="M18 21h13M18 26h13M18 31h8" stroke="#009D3C" stroke-width="2.4" stroke-linecap="round"/></svg></a>
+        <a class="ffd-dock__app" href="#ch-meet" data-chapter="meet"><span class="ffd-dock__label">Meet Floff</span>
+          <img src="img/floff/app-icon.png?v=20261101mvp" width="48" height="48" alt=""></a>
+        <a class="ffd-dock__app" href="#ch-moments" data-chapter="moments"><span class="ffd-dock__label">In the moment</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#1934BE"/><path d="M11 15c0-3 2-5 5-5h16c3 0 5 2 5 5v11c0 3-2 5-5 5H22l-7 6v-6c-2.5-.5-4-2.4-4-5z" fill="#3D7BFF"/><circle cx="18" cy="21" r="2" fill="#fff"/><circle cx="24" cy="21" r="2" fill="#fff"/><circle cx="30" cy="21" r="2" fill="#fff"/></svg></a>
+        <a class="ffd-dock__app" href="#ch-modes" data-chapter="modes"><span class="ffd-dock__label">Three modes</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><clipPath id="ffdModesClip"><rect width="48" height="48" rx="11"/></clipPath><g clip-path="url(#ffdModesClip)"><rect width="16" height="48" fill="#0066FF"/><rect x="16" width="16" height="48" fill="#50871F"/><rect x="32" width="16" height="48" fill="#A700B7"/></g></svg></a>
+        <a class="ffd-dock__app" href="#ch-privacy" data-chapter="privacy"><span class="ffd-dock__label">What Floff can't see</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#0E1A4F"/><path d="M10 24c4-6 9-9 14-9s10 3 14 9" stroke="#fff" stroke-width="3" stroke-linecap="round" fill="none"/><path d="M15 27l-2 4M24 29v4M33 27l2 4" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></a>
+        <a class="ffd-dock__app" href="#ch-principles" data-chapter="principles"><span class="ffd-dock__label">Principles</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#009D3C"/><path d="M12 11h24v18l-8 8H12z" fill="#FFF692"/><path d="M28 37v-8h8" fill="#E4D85A"/><path d="M16 18h16M16 23h12" stroke="#1B1B1B" stroke-width="2" stroke-linecap="round"/></svg></a>
+        <a class="ffd-dock__app" href="#ch-defunct" data-chapter="defunct"><span class="ffd-dock__label">Lights out</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#151B45"/><path d="M29 12a12 12 0 1 0 8 19 10 10 0 0 1-8-19z" fill="#FFF692"/></svg></a>
+        <span class="ffd-dock__sep" aria-hidden="true"></span>
+        <a class="ffd-dock__app" href="#beyond" data-chapter="beyond"><span class="ffd-dock__label">Beyond Floff</span>
+          <svg viewBox="0 0 48 48" aria-hidden="true"><rect width="48" height="48" rx="11" fill="#5FFF84"/><path d="M24 12v22M15 26l9 9 9-9" stroke="#1934BE" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg></a>
+      </nav>
+
+      <!-- Floff itself: the real app's face (floff-app/, copied from the
+           Floff project by its tools/sync-site.sh), in embed mode. Clicks
+           fall through it except on Floff's own shapes (js/floff-page.js). -->
+      <iframe class="ffd-floff" id="ffdFloff" src="floff-app/index.html?embed&amp;v=20261101mvp2"
+              title="Floff, live. Hover, pat or click it." loading="eager"></iframe>
+      <p class="ffd-floff__hint" id="ffdHint" aria-hidden="true"></p>
+    </div>
+
+    <div class="ffd__content">
+
+      <!-- 1. Wake: Floff rises out of its den and says hello. -->
+      <section class="ffp-chap ffp-hero" id="ch-wake" data-chapter="wake">
+        <div class="ffp-hero__copy">
+          <p class="ffp-hero__kicker" data-reveal><em>Flourishing Futures:</em><br>AI for Human Possibility</p>
+          <h1 class="ffp-hero__title" data-reveal>Floff</h1>
+          <p class="ffp-hero__tag" data-reveal>The <strong><em>unintelligent</em></strong> assistant for your work!</p>
+          <p class="ffp-hero__cta" data-reveal>
+            <button class="btn ffp-btn--soon" type="button" disabled aria-describedby="ffpSoon">Try Floff</button>
+            <span class="ffp-soon" id="ffpSoon">Coming soon</span>
+          </p>
+          <p class="ffp-hero__scroll" data-reveal>Scroll on. Floff will show you around.</p>
+        </div>
+      </section>
+
+      <!-- 2. The challenge (deck: A Human Challenge + Hypothesis). -->
+      <section class="ffp-chap ffp-gov" id="ch-challenge" data-chapter="challenge" aria-labelledby="ffpChallengeTitle">
+        <article class="win win--wide" data-reveal>
+          <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">A human challenge</span></header>
+          <div class="win__body win__body--prose">
+            <p class="ffp-eyebrow">A human challenge</p>
+            <h2 id="ffpChallengeTitle">As AI becomes better at doing things for us, we need to protect what’s <em>still worth doing ourselves.</em></h2>
+            <p class="ffp-p">AI tools are built around the promise of doing more with less effort. That promise is real and important. But it can leave a second question unanswered: <strong>which forms of effort might we stop doing that we should actually protect?</strong></p>
+            <p class="ffp-p">Choosing what good means; forming a point of view; exercising judgement; encountering a disagreement; imagining an alternative; attending to a human rather than an output. These may be slower than an instant AI answer, yet they’re consequential to how we learn, and to how responsibly we work.</p>
+          </div>
+        </article>
+
+        <aside class="note note--stat" data-reveal>
+          <p class="note__big">319 <span>knowledge workers</span></p>
+          <p class="ffp-p">A 2025 study of 936 real examples of generative-AI use found that the more people trusted and relied on AI, the less effort they put into thinking critically.<sup><a href="#ffpRef1" id="ffpCite1">1</a></sup></p>
+          <p class="ffp-p note__punch">Floff is a response to this emerging tension.</p>
+        </aside>
+
+        <article class="win win--wide" data-reveal>
+          <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">Hypothesis.txt</span></header>
+          <div class="win__body win__body--prose">
+            <p class="ffp-eyebrow">Our hypothesis</p>
+            <h2>Agency, care, discernment and imagination aren’t abstract principles, but everyday choices in the ordinary flow of work. <em>So that’s where we intervene.</em></h2>
+            <p class="ffp-p">A playbook can set expectations, and a platform can shape a workflow. Neither guarantees that we practise these values at the moment we meet an AI-generated answer, a difficult decision, a colleague’s perspective, or a tired afternoon.</p>
+            <p class="ffp-p"><strong>Floff tests whether a lightweight nudge in these everyday, in-between moments can bring more personal authorship, independent analysis, openness to other perspectives and healthier control into everyday practice.</strong></p>
+            <p class="ffp-p">It combines <strong>reflective design</strong><sup><a href="#ffpRef2" id="ffpCite2">2</a></sup> (technology that helps people notice and question assumptions) with <strong>positive design</strong><sup><a href="#ffpRef3" id="ffpCite3">3</a></sup> (delightful, low-friction reminders and short, self-directed exercises) across four areas: clarity, judgement, imagination and attention.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 3. Meet Floff. -->
+      <section class="ffp-chap ffp-gov" id="ch-meet" data-chapter="meet" aria-labelledby="ffpMeetTitle">
+        <article class="win win--wide win--pink" data-reveal>
+          <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">About Floff</span></header>
+          <div class="win__body win__body--prose">
+            <p class="ffp-eyebrow">The idea</p>
+            <h2 id="ffpMeetTitle">Meet Floff! <em>The unintelligent assistant for your workspace.</em></h2>
+            <p class="ffp-p ffp-lede">Floff is a friendly, flourishing garden eel that lives discreetly at the edge of your desktop. Hover over it for a human-centred observation, or run a short activity that helps you think more clearly, imagine another possibility, or reset your attention.</p>
+            <div class="ffp-cols">
+              <p class="ffp-p">It’s a deliberately unusual response to the current AI moment. Where digital products are often judged by how much labour, thinking, remembering or deciding they can remove, Floff explores whether a digital companion can return a little agency to the person using it. It encourages small acts of authorship, not tasks it can complete on your behalf.</p>
+              <p class="ffp-p">Its success isn’t measured in engagement or minutes of use, but in whether people become more able to set their own goals, question answers, explain ideas, reconsider assumptions, notice others, and choose where their attention goes.</p>
+            </div>
+          </div>
+        </article>
+        <aside class="note note--eel" data-reveal>
+          <p class="ffp-eyebrow">Floff IRL</p>
+          <p class="ffp-p">Inspired by the <em>ff</em> in Flourishing Futures, and by the garden eel: a shy fish that lives half-tucked into the sand, and ducks back into its burrow when it’s had enough.</p>
+        </aside>
+      </section>
+
+      <!-- 4. In the moment: quips and pats unlock here. Each window cues the
+           line Floff would say in that moment (data-line: a library id). -->
+      <section class="ffp-chap ffp-gov" id="ch-moments" data-chapter="moments" aria-labelledby="ffpMomentsTitle">
+        <header class="ffp-chap__head" data-reveal>
+          <p class="ffp-eyebrow">In the moment</p>
+          <h2 id="ffpMomentsTitle">Helping put the <em>human</em> back into everyday work.</h2>
+        </header>
+
+        <article class="win win--moment" data-reveal data-cue-line="hover_05">
+          <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">Programme review — summary</span></header>
+          <div class="win__mock mock-doc" aria-hidden="true">
+            <span class="mock-doc__chip">✦ AI summary</span>
+            <i style="--w:92%"></i><i style="--w:84%"></i><i style="--w:88%"></i><i style="--w:56%"></i>
+            <span class="mock-doc__gap"></span>
+            <i style="--w:90%"></i><i style="--w:74%"></i>
+          </div>
+          <div class="win__caption">
+            <h3>Human-advocacy nudges</h3>
+            <p class="ffp-p">Floff can remind you about the human things you may have forgotten to consider.</p>
+          </div>
+        </article>
+
+        <article class="win win--moment win--right" data-reveal data-cue-line="cyes_01" data-cue-ctx='{"streak":7}'>
+          <header class="win__bar win__bar--dark"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">~/project — coding agent</span></header>
+          <div class="win__mock mock-term" aria-hidden="true">
+            <p><b>?</b> Allow edit to <u>src/config.js</u>? <span>› Yes</span></p>
+            <p><b>?</b> Allow edit to <u>src/api/routes.js</u>? <span>› Yes</span></p>
+            <p><b>?</b> Run <u>npm install</u>? <span>› Yes</span></p>
+            <p><b>?</b> Allow edit to <u>src/auth.js</u>? <span>› Yes</span></p>
+            <p><b>?</b> Delete <u>src/legacy/</u>? <span>› Yes</span></p>
+            <p><b>?</b> Allow edit to <u>README.md</u>? <span>› Yes</span></p>
+            <p><b>?</b> Allow edit to <u>package.json</u>? <span>› Yes</span></p>
+          </div>
+          <div class="win__caption">
+            <h3>AI mid-session prompts</h3>
+            <p class="ffp-p">Floff can remind you when your AI session needs a bit of human attention. <em>No content access required: Floff doesn’t see what you write.</em></p>
+          </div>
+        </article>
+
+        <article class="win win--moment" data-reveal data-cue-line="copy_07">
+          <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true"># team-updates</span></header>
+          <div class="win__mock mock-chat" aria-hidden="true">
+            <p class="mock-chat__msg"><span class="mock-chat__av" style="--av:#FFCC00">P</span><span><b>Priya</b> Could someone send round the summary before 3?</span></p>
+            <p class="mock-chat__compose">Certainly! Here is a concise overview of the key points, structured for clarity and impact…<span class="mock-chat__caret"></span></p>
+          </div>
+          <div class="win__caption">
+            <h3>Context-aware reminders</h3>
+            <p class="ffp-p">Pasting AI text into a human chat? Ending a long virtual call? Floff gives you a friendly human check.</p>
+          </div>
+        </article>
+
+        <aside class="note note--try" data-reveal>
+          <p class="ffp-eyebrow">Your turn</p>
+          <p class="ffp-p">Rest your cursor on Floff for a thought. Or give it a pat: a quick rub back and forth will do.</p>
+        </aside>
+      </section>
+
+      <!-- 5. The three modes: the menu and its seven tools unlock here. The
+           wallpaper follows each mode's colour as it passes. -->
+      <section class="ffp-chap ffp-gov" id="ch-modes" data-chapter="modes" aria-labelledby="ffpModesTitle">
+        <header class="ffp-chap__head" data-reveal>
+          <p class="ffp-eyebrow">Three modes, seven tools</p>
+          <h2 id="ffpModesTitle">…plus features to help you <em>do human things</em> in the face of AI.</h2>
+          <p class="ffp-p">Click Floff to open its menu, or try a tool from here. Floff never gives you the answer: you answer in your head, in your own work, or in a sentence or two you can copy out. Nothing you type is kept.</p>
+        </header>
+
+        <div class="ffp-mode" data-mode="think" data-wall="think">
+          <article class="win win--mode" data-reveal>
+            <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">Help me think</span></header>
+            <div class="win__body win__body--prose">
+              <p class="ffp-eyebrow">01 · Human judgement</p>
+              <h3 class="ffp-mode__title">Help me think through something.</h3>
+              <p class="ffp-p ffp-mode__lede">The ability to discern and make meaning; to clarify, evaluate and understand, in your own words.</p>
+              <p class="ffp-p ffp-mode__how"><strong>How:</strong> by slowing down the jump from information or an AI output to acceptance, and asking you to put a point, a standard or an explanation into words. Drawing on reflective practice, self-explanation and retrieval, goal-setting, and critical thinking around AI-assisted work.</p>
+              <ul class="ffp-tools">
+                <li><span><b>Find the Point</b> For clarity and authorship. Recover the essential meaning of something, in your own words, before acting on it.</span><button class="ffp-try" type="button" data-try-tool="think.check_claim">Try it</button></li>
+                <li><span><b>Set a Human Standard</b> For judgement and responsibility. Say what good looks like before you delegate, generate or review.</span><button class="ffp-try" type="button" data-try-tool="think.set_standard">Try it</button></li>
+                <li><span><b>Second Thoughts</b> For capability and comprehension. Check whether an idea has become understanding, rather than familiar-looking text.</span><button class="ffp-try" type="button" data-try-tool="think.explain_back">Try it</button></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="ffp-mode" data-mode="imagine" data-wall="imagine">
+          <article class="win win--mode" data-reveal>
+            <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">Help me imagine</span></header>
+            <div class="win__body win__body--prose">
+              <p class="ffp-eyebrow">02 · Human creativity</p>
+              <h3 class="ffp-mode__title">Help me imagine something.</h3>
+              <p class="ffp-p ffp-mode__lede">Expand possibility and perspective. Reframe a problem, and reconsider whose world it affects.</p>
+              <p class="ffp-p ffp-mode__how"><strong>How:</strong> by introducing productive differences or provocations: an unexpected constraint, a new frame, or a question on someone else’s behalf. Drawing on reflective and value-sensitive design, perspective-getting, and countering solution fixation.</p>
+              <ul class="ffp-tools">
+                <li><span><b>What If…?</b> For imagination and reframing. Interrupt AI fixation and widen the frame of possibilities.</span><button class="ffp-try" type="button" data-try-tool="imagine.flip_it">Try it</button></li>
+                <li><span><b>Where’s the Human?</b> For care, connection and responsibility. Make the affected person visible, and find a path towards real research or human insight.</span><button class="ffp-try" type="button" data-try-tool="imagine.through_their_eyes">Try it</button></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <div class="ffp-mode" data-mode="reset" data-wall="reset">
+          <article class="win win--mode" data-reveal>
+            <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">Help me reset</span></header>
+            <div class="win__body win__body--prose">
+              <p class="ffp-eyebrow">03 · Human wellbeing</p>
+              <h3 class="ffp-mode__title">Help me reset and recalibrate.</h3>
+              <p class="ffp-p ffp-mode__lede">Regain the capacity to attend. Pause, notice, and redirect your energy and focus.</p>
+              <p class="ffp-p ffp-mode__how"><strong>How:</strong> by deliberately setting aside the demand to produce an answer, and offering a chance to step away for an embodied or environmental pause. Drawing on micro-breaks, attention restoration theory and calm technology.</p>
+              <ul class="ffp-tools">
+                <li><span><b>Take a Breath</b> For attention and self-regulation. A gentle, chosen pause for when you want to change pace.</span><button class="ffp-try" type="button" data-try-tool="reset.breathe">Try it</button></li>
+                <li><span><b>Recalibrate, Human-Style</b> For attention, presence and awareness. Move your attention briefly from the screen back into the world around you.</span><button class="ffp-try" type="button" data-try-tool="reset.notice">Try it</button></li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 6. What Floff can and can't see. Not in the deck; from the app's
+           README. The tray menu drops open while this chapter is on screen. -->
+      <section class="ffp-chap ffp-gov" id="ch-privacy" data-chapter="privacy" aria-labelledby="ffpPrivacyTitle">
+        <article class="win win--wide" data-reveal>
+          <header class="win__bar"><span class="win__lights" aria-hidden="true"><i></i><i></i><i></i></span><span class="win__title" aria-hidden="true">What Floff notices</span></header>
+          <div class="win__body win__body--prose">
+            <p class="ffp-eyebrow">What Floff can (and can’t) see</p>
+            <h2 id="ffpPrivacyTitle">No AI, no accounts, no tracking. <em>Nothing leaves your computer.</em></h2>
+            <p class="ffp-p">Floff notices the <em>kind</em> of moment you’re in, never what’s in it. Each sense can be switched off from the menu bar.</p>
+            <div class="ffp-sees">
+              <div class="ffp-sees__col">
+                <h3>On its own</h3>
+                <p class="ffp-p">The time; how long since you last typed or moved the mouse; the name of the app in front; which call apps are using the microphone (names only); and <em>that</em> something was copied out of an AI app (a counter, never the contents).</p>
+              </div>
+              <div class="ffp-sees__col">
+                <h3>Only if you connect Claude Code</h3>
+                <p class="ffp-p">The kind of moment: a session started, a turn finished, a commit happened. Plus counts, such as how many files changed, or how quickly you approved.</p>
+              </div>
+              <div class="ffp-sees__col ffp-sees__col--never">
+                <h3>Never</h3>
+                <p class="ffp-p">Your prompts, code or files; what’s on your clipboard; any audio; window titles or browser tabs; anything on your screen; your keystrokes.</p>
+              </div>
+            </div>
+            <p class="ffp-p ffp-small">What you type into an activity stays in its card, and is forgotten when you close it.</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- 7. Principles: one note at a time; Floff acts out the ones it can. -->
+      <section class="ffp-chap ffp-gov" id="ch-principles" data-chapter="principles" aria-labelledby="ffpPrinciplesTitle">
+        <header class="ffp-chap__head" data-reveal>
+          <p class="ffp-eyebrow">Design principles</p>
+          <h2 id="ffpPrinciplesTitle">Floff is committed to…</h2>
+        </header>
+        <ol class="ffp-principles">
+          <li class="note note--principle" data-reveal data-cue-anim="ponder"><h3>Being a human mirror.</h3><p class="ffp-p">You always contribute the critical act of thinking and doing. Floff only holds space, like a page to journal on. It will never give you the answer.</p></li>
+          <li class="note note--principle" data-reveal data-cue-line="call_05"><h3>Invite, not oblige.</h3><p class="ffp-p">Every intervention is optional and self-paced.</p></li>
+          <li class="note note--principle" data-reveal data-cue-anim="dance"><h3>Delight without attachment.</h3><p class="ffp-p">No emotional blackmail, intimacy claims or reward loops. Every interaction is contained within its own two-to-three-minute session.</p></li>
+          <li class="note note--principle" data-reveal data-cue-ending="reset.notice:0"><h3>Prefer the real world.</h3><p class="ffp-p">No manufactured or false confidence. Floff helps you notice a gap in what you know, and points you towards real perspectives.</p></li>
+        </ol>
+      </section>
+
+      <!-- 8. Lights out: the fifth principle, acted out. The desktop goes to
+           sleep, Floff dozes in its den, and the page carries on without it. -->
+      <section class="ffp-chap ffp-gov ffp-defunct" id="ch-defunct" data-chapter="defunct" aria-labelledby="ffpDefunctTitle">
+        <div class="note note--principle note--last" data-reveal>
+          <h3 id="ffpDefunctTitle">Becoming defunct.</h3>
+          <p class="ffp-p">Floff’s most successful outcome is that you close it and talk with a colleague, walk outside, or build a habit of critical thinking that needs no software at all.</p>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================================================================
+       BEYOND FLOFF: outside the desktop, a normal site section.
+       ================================================================ -->
+  <section class="ffp-beyond ffp-gov" id="beyond" aria-labelledby="ffpBeyondTitle">
+    <div class="ffp-beyond__inner">
+      <p class="ffp-eyebrow" data-reveal>Beyond Floff</p>
+      <h2 id="ffpBeyondTitle" data-reveal>Human-first design doesn’t always mean a more helpful assistant.</h2>
+      <div class="ffp-cols" data-reveal>
+        <p class="ffp-p">Floff is small, but it’s a step towards making an important argument visible. Sometimes human-first means an assistant that refuses to make the most meaningful part of the work disappear.</p>
+        <p class="ffp-p">Its activities translate abstract human outcomes into actual interface behaviours: <strong>ask a better question; define your own standard; explain rather than recognise; reverse a frame; seek a real person’s perspective; pause; notice.</strong></p>
+        <p class="ffp-p">Its value isn’t the desktop mascot. The prompts and patterns could shape other product experiences, onboarding flows, AI-assisted drafting tools, design workshops and human-impact design standards. In the end, Floff should be judged by one simple question:</p>
+      </div>
+      <blockquote class="ffp-quote" data-reveal>With some help, what can a person do, notice or decide more deliberately, that they might otherwise have left to the machine?</blockquote>
+      <div class="ffp-beyond__cta" data-reveal>
+        <button class="btn ffp-btn--soon" type="button" disabled aria-describedby="ffpSoon2">Try Floff</button>
+        <span class="ffp-soon" id="ffpSoon2">Coming soon</span>
+        <p class="ffp-p">Want to try Floff with your team, or build something like it? <a href="mailto:hello@flourishingfutures.io?subject=Floff">Let’s chat.</a></p>
+      </div>
+      <ol class="ffp-refs" data-reveal>
+        <li id="ffpRef1">Lee, H.-P., et al. (2025). “The Impact of Generative AI on Critical Thinking: Self-Reported Reductions in Cognitive Effort and Confidence Effects From a Survey of Knowledge Workers.” CHI 2025. <a href="https://doi.org/10.1145/3706598.3713778" target="_blank" rel="noopener">doi.org/10.1145/3706598.3713778</a></li>
+        <li id="ffpRef2">Sengers, P., Boehner, K., David, S., &amp; Kaye, J. (2005). “Reflective Design.” Proceedings of the 4th Decennial Conference on Critical Computing. <a href="https://nissenbaum.tech.cornell.edu/papers/reflectivedesign.pdf" target="_blank" rel="noopener">PDF</a></li>
+        <li id="ffpRef3">Desmet, P. M. A., &amp; Pohlmeyer, A. E. (2013). “Positive Design: An Introduction to Design for Subjective Well-Being.” International Journal of Design, 7(3), 5–19. <a href="https://ijdesign.org/index.php/IJDesign/article/view/1666" target="_blank" rel="noopener">ijdesign.org</a></li>
+      </ol>
+    </div>
+  </section>
+  </main>
+
+  <footer class="site-footer site-footer--floff" role="contentinfo">
+    <img class="site-footer__lockup" src="img/logo-wordmark.svg?v=20261006"
+         loading="lazy" decoding="async"
+         alt="Flourishing Futures — AI for Human Possibilities">
+    <span class="site-footer__credit">An initiative by the GovTech Innovation Office (2026)</span>
+  </footer>
+
+  <script src="js/mobile-nav.js?v=20260918mob"></script>
+  <script src="js/gov.js?v=20261101floff"></script>
+  <script src="js/theme.js?v=20261003names3"></script>
+  <script src="js/floff-page.js?v=20261101mvp2"></script>
+</body>
+</html>

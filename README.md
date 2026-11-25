@@ -26,6 +26,7 @@ None of these quirks are strictly essential. That's sort of the point.
 | `the-lab.html` | The Lab: experiments and prototypes |
 | `resource-centre.html` | Insights (formerly the Resource Hub) |
 | `community.html` | Community and events |
+| `flofffordesktop.html` | Floff, the desktop companion (unlisted for now, `/flofffordesktop`). A mock desktop stays on screen while the chapters scroll over it, with the real Floff in the corner (`floff-app/`, copied from the Floff project by its `npm run site`; don't edit it here) |
 
 ## How it's built
 

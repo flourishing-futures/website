@@ -1,0 +1,713 @@
+/* ============================================================
+   FLOFF — the product page (flofffordesktop.html, at /flofffordesktop)
+   ------------------------------------------------------------
+   Unlisted for now. Loaded after css/home.css, so it reuses the shared
+   tokens, nav, footer, buttons and [data-reveal].
+
+   One screen-tall desktop (.ffd) stays on screen while the chapters
+   scroll over it as ordinary text, styled as desktop windows and sticky
+   notes. Floff lives in its corner (an iframe of the real app's face).
+   The chapters, Floff's cues and the wallpaper are run by
+   js/floff-page.js. "Beyond Floff" sits after the desktop, as a normal
+   section.
+
+   Layers, back to front:
+     .ffd__wall     the wallpaper (sticky, flat FF colour sweeps)
+     .ffd__content  the chapters (normal flow; this is what scrolls)
+     .ffd__chrome   menu bar, notifications, dock and Floff (sticky)
+   ============================================================ */
+
+/* Set by js/floff-page.js (on <html>, so they live there too): where the
+   desktop sits under the nav, and how tall one screen of it is. */
+:root {
+  --ffd-h: calc(100svh - 64px);
+  --ffd-top: 64px;
+}
+.floff-page {
+  --menubar-h: 30px;
+  --dock-h: 74px;
+  --floff-col: 360px;       /* the strip on the right where Floff and its cards live */
+  --floff-frame-h: 640px;   /* Floff's window: room for its tallest card */
+
+  /* Wallpaper: three soft sweeps over a field, like an OS wallpaper but
+     in FF colours. Each chapter (and each mode) repaints them. */
+  --wall: #E42600;
+  --sweep-1: #FF6A2A;
+  --sweep-2: #FFCC00;
+  --sweep-3: #B5126B;
+
+  --win: #FFFFFF;
+  --win-ink: var(--black);
+  --win-line: var(--black);
+  --win-bar: #ECEDEF;
+  --note: #FFF692;
+  --note-ink: var(--black);
+}
+
+/* ---------- The desktop ---------- */
+.ffd {
+  position: relative;
+  /* Sticky children need an overflow-free ancestor; clip-path keeps the
+     sweeps from making the page scroll sideways without that. */
+  clip-path: inset(0);
+  isolation: isolate;
+}
+
+/* The wallpaper and the chrome are both one screen tall and sticky. They
+   take up no room in the flow (negative margin), so the chapters scroll
+   between them. */
+.ffd__wall,
+.ffd__chrome {
+  position: sticky;
+  top: var(--ffd-top);
+  height: var(--ffd-h);
+  margin-bottom: calc(-1 * var(--ffd-h));
+  pointer-events: none;
+}
+.ffd__wall {
+  z-index: 0;
+  overflow: hidden;
+  background: var(--wall);
+  transition: background-color 1.1s ease;
+}
+.ffd__chrome { z-index: 3; }
+.ffd__chrome > * { pointer-events: auto; }
+.ffd__content {
+  position: relative;
+  z-index: 2;
+  padding: calc(var(--menubar-h) + 3rem) calc(var(--floff-col) + 1rem) calc(var(--dock-h) + 4rem) clamp(1.25rem, 5vw, 5rem);
+}
+
+/* Sweeps: big soft bands, flat colour (no gradients or grain on the site). */
+.ffd__sweep {
+  position: absolute;
+  border-radius: 50%;
+  transition: background-color 1.1s ease, transform 1.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.ffd__sweep--1 { width: 120vw; height: 90vh; left: -30vw; top: -38vh; background: var(--sweep-1); transform: rotate(-14deg); }
+.ffd__sweep--2 { width: 90vw; height: 80vh; right: -40vw; top: 20vh; background: var(--sweep-2); transform: rotate(22deg); }
+.ffd__sweep--3 { width: 110vw; height: 70vh; left: -20vw; bottom: -46vh; background: var(--sweep-3); transform: rotate(8deg); }
+/* A hand-drawn layer over the flat shapes, as everywhere on the site. */
+.ffd__doodle {
+  position: absolute;
+  inset: 8% -10% -10% 30%;
+  background: var(--doodle-ink, rgba(255, 255, 255, 0.16));
+  -webkit-mask: url('../img/doodle-lately.svg') center / contain no-repeat;
+  mask: url('../img/doodle-lately.svg') center / contain no-repeat;
+  transition: background-color 1.1s ease;
+}
+/* Lights out. */
+.ffd__night {
+  position: absolute;
+  inset: 0;
+  background: #151B45;
+  opacity: 0;
+  transition: opacity 1.4s ease;
+}
+.ffd.is-asleep .ffd__night { opacity: 0.92; }
+
+/* Each chapter's wallpaper. */
+.ffd[data-chapter="challenge"], .ffd[data-chapter="meet"] {
+  --wall: #009D3C; --sweep-1: #0A4429; --sweep-2: #5FFF84; --sweep-3: #1934BE;
+}
+.ffd[data-chapter="moments"] {
+  --wall: #1934BE; --sweep-1: #081EDC; --sweep-2: #9FFFEA; --sweep-3: #E42600;
+}
+.ffd[data-chapter="modes"], .ffd[data-chapter="privacy"] {
+  --wall: #0E1A4F; --sweep-1: #1934BE; --sweep-2: #2D0F06; --sweep-3: #3D2222;
+}
+.ffd[data-wall="think"]   { --wall: #0066FF; --sweep-1: #0047C2; --sweep-2: #AFCFFE; --sweep-3: #1934BE; }
+.ffd[data-wall="imagine"] { --wall: #50871F; --sweep-1: #2D0F06; --sweep-2: #FFCC00; --sweep-3: #009D3C; }
+.ffd[data-wall="reset"]   { --wall: #7A1E5C; --sweep-1: #A700B7; --sweep-2: #FC56B8; --sweep-3: #4A0E3A; }
+.ffd[data-chapter="principles"], .ffd[data-chapter="defunct"] {
+  --wall: #009D3C; --sweep-1: #0A4429; --sweep-2: #FFF692; --sweep-3: #1934BE;
+}
+/* A slow drift as the sweeps change, so a new chapter feels like a new scene. */
+.ffd[data-chapter="challenge"] .ffd__sweep--1 { transform: rotate(-4deg) translateY(6vh); }
+.ffd[data-chapter="moments"] .ffd__sweep--2 { transform: rotate(34deg) translateX(-8vw); }
+.ffd[data-chapter="modes"] .ffd__sweep--3 { transform: rotate(-6deg) translateY(-10vh); }
+.ffd[data-chapter="principles"] .ffd__sweep--1 { transform: rotate(-24deg) translateX(8vw); }
+
+/* ---------- Menu bar ---------- */
+.ffd-menubar {
+  position: absolute;
+  left: 0; right: 0; top: 0;
+  height: var(--menubar-h);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 0.9rem;
+  background: rgba(243, 243, 243, 0.86);
+  border-bottom: 1.5px solid var(--black);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  color: var(--black);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+}
+.ffd-menubar__left { display: flex; align-items: center; gap: 1.1rem; white-space: nowrap; overflow: hidden; }
+.ffd-menubar__left b { font-weight: 900; }
+.ffd-menubar__mark { width: 18px; height: 18px; }
+.ffd-menubar__right { display: flex; align-items: center; gap: 0.9rem; }
+.ffd-menubar__clock { font-variant-numeric: tabular-nums; white-space: pre; }
+.ffd-tray {
+  display: grid;
+  place-items: center;
+  width: 30px; height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  cursor: pointer;
+}
+.ffd-tray img { width: 18px; height: 18px; }
+.ffd-tray[aria-expanded="true"] { background: rgba(27, 27, 27, 0.12); }
+.ffd-tray:focus-visible { outline: 2px solid var(--blue); outline-offset: 1px; }
+
+/* The tray menu, with the app's own labels. */
+.ffd-traymenu {
+  position: absolute;
+  top: calc(var(--menubar-h) + 4px);
+  right: 5.5rem;
+  width: 246px;
+  padding: 0.35rem;
+  border: 1.5px solid var(--black);
+  border-radius: 12px;
+  background: rgba(243, 243, 243, 0.96);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  color: var(--black);
+  transform-origin: 85% 0;
+  animation: ffd-pop 0.28s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.ffd-traymenu p, .ffd-traymenu li { margin: 0; padding: 0.28rem 0.7rem; border-radius: 6px; list-style: none; }
+.ffd-traymenu .has-sub::after { content: '›'; float: right; }
+.ffd-traymenu .is-open { background: var(--blue); color: var(--white); }
+.ffd-traymenu ul { margin: 0.15rem 0 0.25rem 0.9rem; padding: 0; border-left: 1.5px solid var(--black); }
+.ffd-traymenu li.is-on::before { content: '✓'; margin-right: 0.45rem; }
+.ffd-traymenu li:not(.is-on) { padding-left: 1.65rem; }
+.ffd-traymenu hr { border: 0; border-top: 1.5px solid rgba(27, 27, 27, 0.2); margin: 0.3rem 0.5rem; }
+@keyframes ffd-pop { from { opacity: 0; transform: scale(0.92) translateY(-4px); } }
+
+/* ---------- Notification banners ---------- */
+.ffd-notes {
+  position: absolute;
+  top: calc(var(--menubar-h) + 0.7rem);
+  right: 0.9rem;
+  width: min(330px, calc(100% - 1.8rem));
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  pointer-events: none;
+}
+.ffd-note {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+  padding: 0.65rem 0.85rem;
+  border: 1.5px solid var(--black);
+  border-radius: 16px;
+  background: rgba(243, 243, 243, 0.95);
+  color: var(--black);
+  opacity: 0;
+  transform: translateX(110%);
+  transition: opacity 0.3s ease, transform 0.5s cubic-bezier(0.34, 1.25, 0.5, 1);
+}
+.ffd-note.is-in { opacity: 1; transform: none; }
+.ffd.is-tray-open .ffd-note { opacity: 0; transform: translateX(110%); }
+.ffd-note img { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; }
+.ffd-note p { margin: 0; font-size: 0.86rem; line-height: 1.3; }
+.ffd-note b { display: block; font-family: var(--font-display); font-weight: 900; font-size: 0.82rem; }
+
+/* ---------- The dock (doubles as chapter navigation) ---------- */
+.ffd-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 0.7rem;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 0.5rem;
+  padding: 0.45rem 0.6rem 0.55rem;
+  border: 1.5px solid var(--black);
+  border-radius: 22px;
+  background: rgba(243, 243, 243, 0.55);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.9s cubic-bezier(0.5, 0, 0.3, 1);
+}
+.ffd.is-asleep .ffd-dock { transform: translate(-50%, calc(100% + 1.5rem)); }
+.ffd-dock__app {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 48px;
+  transform-origin: 50% 100%;
+  transition: transform 0.3s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.ffd-dock__app svg, .ffd-dock__app img { display: block; width: 100%; height: 100%; border-radius: 11px; }
+.ffd-dock__app:hover, .ffd-dock__app:focus-visible { transform: scale(1.22) translateY(-4px); }
+.ffd-dock__app:focus-visible { outline: none; }
+.ffd-dock__app:focus-visible svg, .ffd-dock__app:focus-visible img { outline: 2.5px solid var(--white); outline-offset: 2px; }
+/* The running dot: the chapter you're in. */
+.ffd-dock__app::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: -7px;
+  width: 4px; height: 4px;
+  margin-left: -2px;
+  border-radius: 50%;
+  background: var(--black);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+.ffd-dock__app.is-current::after { opacity: 1; }
+.ffd-dock__label {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  transform: translateX(-50%) translateY(4px);
+  padding: 0.2rem 0.6rem;
+  border: 1.5px solid var(--black);
+  border-radius: 8px;
+  background: var(--white);
+  color: var(--black);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease, transform 0.2s ease;
+}
+.ffd-dock__app:hover .ffd-dock__label,
+.ffd-dock__app:focus-visible .ffd-dock__label { opacity: 1; transform: translateX(-50%); }
+.ffd-dock__sep { width: 1.5px; height: 42px; margin: 0 0.15rem 3px; background: rgba(27, 27, 27, 0.35); }
+
+/* ---------- Floff ---------- */
+/* Its window: transparent, bottom-right, above the dock. Click-through
+   except over Floff's shapes (js/floff-page.js adds .is-live there). */
+.ffd-floff {
+  position: absolute;
+  right: 0.6rem;
+  bottom: calc(var(--dock-h) + 0.2rem);
+  width: var(--floff-col);
+  height: min(var(--floff-frame-h), calc(var(--ffd-h) - var(--menubar-h) - var(--dock-h) - 0.6rem));
+  border: 0;
+  background: transparent;
+  color-scheme: normal;
+  pointer-events: none;
+}
+.ffd-floff.is-live { pointer-events: auto; }
+
+/* "Hover me": a small tag beside Floff when it learns something new. */
+.ffd-floff__hint {
+  position: absolute;
+  right: calc(0.6rem + 140px);
+  bottom: calc(var(--dock-h) + 70px);
+  margin: 0;
+  padding: 0.3rem 0.75rem;
+  border: 1.5px solid var(--black);
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  transform: translateX(6px);
+  transition: opacity 0.3s ease, transform 0.4s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.ffd-floff__hint::after { content: ' →'; }
+.ffd-floff__hint.is-in { opacity: 1; transform: none; animation: ffd-nudge 1.6s ease-in-out 0.4s 3; }
+@keyframes ffd-nudge { 50% { transform: translateX(5px); } }
+
+/* ---------- Chapters ---------- */
+.ffp-chap {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 14vh 0;
+}
+.ffp-chap + .ffp-chap { padding-top: 6vh; }
+.ffp-chap__head { margin-bottom: 2rem; color: var(--white); }
+.ffp-chap__head h2 {
+  margin: 0.4rem 0 0.8rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.1rem, 4.2vw, 3.4rem);
+  line-height: 1.08;
+}
+.ffp-chap__head .ffp-p { max-width: 38rem; color: var(--white); }
+
+.ffp-eyebrow {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+  color: inherit;
+}
+.ffp-p { margin: 0 0 0.9rem; font-size: 1.04rem; line-height: 1.55; }
+.ffp-p:last-child { margin-bottom: 0; }
+.ffp-p a { color: inherit; }
+.ffp-small { font-size: 0.9rem; opacity: 0.8; }
+.ffp-lede { font-size: 1.2rem; line-height: 1.45; font-weight: 500; }
+sup a { text-decoration: none; font-weight: 700; color: inherit; }
+
+/* Hero: straight onto the wallpaper, as in the deck's cover. */
+.ffp-hero {
+  min-height: calc(var(--ffd-h) - var(--menubar-h) - 3rem);
+  display: flex;
+  align-items: center;
+  padding: 0;
+}
+.ffp-hero__copy { color: var(--white); }
+.ffp-hero__kicker {
+  margin: 0 0 1rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  line-height: 1.1;
+  color: var(--butter, #FFF692);
+}
+.ffp-hero__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(5.5rem, 15vw, 12rem);
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+.ffp-hero__tag {
+  margin: 1rem 0 2rem;
+  max-width: 14em;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 2.6rem);
+  line-height: 1.15;
+}
+.ffp-hero__tag strong { font-weight: 900; }
+.ffp-hero__cta { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; margin: 0; }
+.ffp-hero__scroll { margin: 2.2rem 0 0; font-family: var(--font-display); font-size: 0.9rem; opacity: 0.85; }
+.ffp-hero__scroll::after { content: ' ↓'; }
+
+/* "Try Floff": greyed out until there's somewhere for it to go. */
+.btn.ffp-btn--soon,
+.btn.ffp-btn--soon:hover {
+  background: #C9CBCF;
+  color: #5D6066;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+  animation: none;
+}
+.ffp-soon {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: inherit;
+  opacity: 0.85;
+}
+
+/* ---------- Windows ---------- */
+.win {
+  position: relative;
+  margin: 0 0 2.2rem;
+  border: 1.5px solid var(--win-line);
+  border-radius: 16px;
+  background: var(--win);
+  color: var(--win-ink);
+  overflow: hidden;
+}
+.win__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  height: 34px;
+  padding: 0 0.85rem;
+  border-bottom: 1.5px solid var(--win-line);
+  background: var(--win-bar);
+  font-family: var(--font-display);
+  font-size: 0.78rem;
+}
+.win__bar--dark { background: #1F2430; color: #C9CED8; }
+.win__lights { display: flex; gap: 6px; }
+.win__lights i { width: 11px; height: 11px; border-radius: 50%; border: 1.5px solid var(--black); background: #E42600; }
+.win__lights i:nth-child(2) { background: #FFCC00; }
+.win__lights i:nth-child(3) { background: #5FFF84; }
+.win__title { flex: 1; text-align: center; margin-right: 47px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win__body { padding: clamp(1.4rem, 3vw, 2.4rem); }
+.win__body h2 {
+  margin: 0.5rem 0 1.2rem;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(1.8rem, 3.3vw, 2.7rem);
+  line-height: 1.12;
+}
+.win__body .ffp-eyebrow { color: var(--green); }
+.win--pink { --win: #FFF1F8; }
+.win--pink .ffp-eyebrow { color: #C0177F; }
+.win--pink h2 { color: #1934BE; }
+
+.ffp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem 2rem; margin-top: 1.4rem; }
+
+/* ---------- Sticky notes ---------- */
+.note {
+  position: relative;
+  max-width: 360px;
+  margin: -1rem 0 2.2rem auto;
+  padding: 1.3rem 1.4rem 1.4rem;
+  border: 1.5px solid var(--black);
+  border-radius: 4px 4px 22px 4px;
+  background: var(--note);
+  color: var(--note-ink);
+  transform: rotate(1.6deg);
+}
+.note.is-in { transform: rotate(1.6deg); }
+.note__big {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 3.2rem;
+  line-height: 1;
+  color: var(--blue);
+}
+.note__big span { display: block; font-size: 1rem; margin-top: 0.3rem; }
+.note__punch { font-weight: 700; }
+.note--eel { --note: #9FFFEA; transform: rotate(-1.8deg); margin-left: 2rem; margin-right: auto; }
+.note--eel.is-in { transform: rotate(-1.8deg); }
+.note--try { --note: var(--lime); margin-top: 0.5rem; }
+.note--try .ffp-eyebrow { color: var(--blue); }
+
+/* ---------- In the moment: little app windows ---------- */
+.win--moment { max-width: 560px; }
+.win--right { margin-left: auto; }
+.win__mock { padding: 1.1rem 1.3rem; border-bottom: 1.5px solid var(--black); min-height: 150px; }
+.win__caption { padding: 1rem 1.3rem 1.2rem; }
+.win__caption h3 { margin: 0 0 0.3rem; font-family: var(--font-display); font-weight: 900; font-size: 1.15rem; color: var(--blue); }
+
+.mock-doc { display: flex; flex-direction: column; gap: 0.55rem; background: #FAFAF7; }
+.mock-doc i { display: block; height: 9px; width: var(--w); border-radius: 5px; background: #D5D7DB; }
+.mock-doc__chip {
+  align-self: flex-start;
+  margin-bottom: 0.3rem;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  background: #E6EBFF;
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-size: 0.72rem;
+}
+.mock-doc__gap { height: 0.4rem; }
+
+.mock-term { background: #151821; color: #C9CED8; font: 0.8rem/1.75 ui-monospace, SFMono-Regular, Menlo, monospace; }
+.mock-term p { margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mock-term b { color: #FFCC00; font-weight: 700; }
+.mock-term u { text-decoration: none; color: #9FFFEA; }
+.mock-term span { color: #5FFF84; margin-left: 0.4rem; }
+/* The approvals tick in one by one once the window is in view. */
+.win--moment .mock-term p { opacity: 0; transform: translateY(4px); transition: opacity 0.2s ease, transform 0.25s ease; }
+.win--moment.is-in .mock-term p { opacity: 1; transform: none; }
+.win--moment.is-in .mock-term p:nth-child(2) { transition-delay: 0.35s; }
+.win--moment.is-in .mock-term p:nth-child(3) { transition-delay: 0.7s; }
+.win--moment.is-in .mock-term p:nth-child(4) { transition-delay: 1.05s; }
+.win--moment.is-in .mock-term p:nth-child(5) { transition-delay: 1.4s; }
+.win--moment.is-in .mock-term p:nth-child(6) { transition-delay: 1.75s; }
+.win--moment.is-in .mock-term p:nth-child(7) { transition-delay: 2.1s; }
+
+.mock-chat { display: flex; flex-direction: column; justify-content: space-between; gap: 1rem; background: #FFFFFF; }
+.mock-chat__msg { display: flex; gap: 0.65rem; align-items: flex-start; margin: 0; font-size: 0.92rem; }
+.mock-chat__msg b { display: block; font-family: var(--font-display); font-size: 0.8rem; }
+.mock-chat__av {
+  display: grid; place-items: center; flex-shrink: 0;
+  width: 30px; height: 30px; border-radius: 8px;
+  border: 1.5px solid var(--black);
+  background: var(--av);
+  font-family: var(--font-display); font-weight: 900; font-size: 0.8rem;
+}
+.mock-chat__compose {
+  margin: 0;
+  padding: 0.6rem 0.8rem;
+  border: 1.5px solid var(--black);
+  border-radius: 10px;
+  background: #E6EBFF;
+  font-size: 0.88rem;
+  line-height: 1.4;
+}
+.mock-chat__caret { display: inline-block; width: 2px; height: 1em; margin-left: 2px; vertical-align: -0.15em; background: var(--black); animation: ffp-caret 1s steps(1) infinite; }
+@keyframes ffp-caret { 50% { opacity: 0; } }
+
+/* ---------- Three modes ---------- */
+.ffp-mode { padding: 4vh 0 10vh; }
+.win--mode .win__body { padding-bottom: 1.6rem; }
+.ffp-mode__title {
+  margin: 0.4rem 0 0.6rem;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 1.05;
+}
+.ffp-mode__lede { font-weight: 700; font-size: 1.12rem; }
+.ffp-mode__how { font-size: 0.96rem; opacity: 0.88; }
+[data-mode="think"]   .win--mode { --mode: #0066FF; --mode-soft: #E5EFFF; }
+[data-mode="imagine"] .win--mode { --mode: #3E7C10; --mode-soft: #EAF5DF; }
+[data-mode="reset"]   .win--mode { --mode: #A0157A; --mode-soft: #FBE8F5; }
+.win--mode .ffp-eyebrow, .win--mode .ffp-mode__title { color: var(--mode); }
+.ffp-tools { list-style: none; margin: 1.4rem 0 0; padding: 0; display: grid; gap: 0.6rem; }
+.ffp-tools li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1.5px solid var(--black);
+  border-radius: 14px;
+  background: var(--mode-soft);
+}
+.ffp-tools li span { font-size: 0.95rem; line-height: 1.45; }
+.ffp-tools b { display: block; font-family: var(--font-serif); font-weight: 500; font-size: 1.3rem; color: var(--mode); }
+.ffp-try {
+  flex-shrink: 0;
+  padding: 0.5rem 1.1rem;
+  border: 1.5px solid var(--black);
+  border-radius: 999px;
+  background: var(--lime);
+  color: var(--blue);
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.34, 1.4, 0.5, 1);
+}
+.ffp-try:hover { transform: scale(1.06); }
+.ffp-try:focus-visible { outline: 2.5px solid var(--blue); outline-offset: 2px; }
+.ffp-try::after { content: ' →'; }
+
+/* ---------- What Floff can see ---------- */
+.ffp-sees { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0.8rem; margin: 1.6rem 0 1.2rem; }
+.ffp-sees__col { padding: 1rem 1.1rem; border: 1.5px solid var(--black); border-radius: 14px; background: #F1F3F8; }
+.ffp-sees__col h3 { margin: 0 0 0.5rem; font-family: var(--font-display); font-weight: 900; font-size: 0.95rem; color: var(--blue); }
+.ffp-sees__col .ffp-p { font-size: 0.92rem; }
+.ffp-sees__col--never { background: #FFE8E1; }
+.ffp-sees__col--never h3 { color: #C21F00; }
+
+/* ---------- Principles ---------- */
+.ffp-principles { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; }
+.note--principle { max-width: none; margin: 0; }
+.note--principle h3 { margin: 0 0 0.45rem; font-family: var(--font-serif); font-weight: 500; font-size: 1.55rem; line-height: 1.1; }
+.ffp-principles li:nth-child(1) { --note: #FFF692; transform: rotate(-1.4deg); }
+.ffp-principles li:nth-child(2) { --note: #9FFFEA; transform: rotate(1.2deg); margin-top: 3rem; }
+.ffp-principles li:nth-child(3) { --note: #FFC7E6; transform: rotate(0.8deg); }
+.ffp-principles li:nth-child(4) { --note: #C9F8C0; transform: rotate(-1deg); margin-top: 3rem; }
+.ffp-principles li.is-in:nth-child(1) { transform: rotate(-1.4deg); }
+.ffp-principles li.is-in:nth-child(2) { transform: rotate(1.2deg); }
+.ffp-principles li.is-in:nth-child(3) { transform: rotate(0.8deg); }
+.ffp-principles li.is-in:nth-child(4) { transform: rotate(-1deg); }
+
+/* Lights out: the last note, in the dark. */
+.ffp-defunct { min-height: calc(var(--ffd-h) * 1.25); display: flex; align-items: center; justify-content: center; padding: 20vh 0 30vh; }
+.note--last { --note: #151B45; --note-ink: #FFF692; max-width: 520px; margin: 0 auto; border-color: #FFF692; transform: none; text-align: center; }
+.note--last.is-in { transform: none; }
+.note--last h3 { font-size: 2.2rem; }
+
+/* ---------- Beyond Floff (outside the desktop) ---------- */
+.ffp-beyond {
+  position: relative;
+  z-index: 4;
+  background: #009D3C;
+  color: var(--white);
+  border-top: 1.5px solid var(--black);
+}
+.ffp-beyond__inner { max-width: 1040px; margin: 0 auto; padding: clamp(4rem, 9vw, 8rem) clamp(1.5rem, 4vw, 3rem); }
+.ffp-beyond .ffp-eyebrow { color: #FFF692; }
+.ffp-beyond h2 {
+  margin: 0.6rem 0 1rem;
+  max-width: 18em;
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.2rem, 4.6vw, 3.8rem);
+  line-height: 1.06;
+  color: #FFF692;
+}
+.ffp-beyond .ffp-cols { grid-template-columns: repeat(3, 1fr); }
+.ffp-beyond strong { color: #FFF692; }
+.ffp-quote {
+  margin: 3rem 0;
+  padding: 0 0 0 1.4rem;
+  border-left: 4px solid #FFF692;
+  max-width: 32em;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.25;
+}
+.ffp-beyond__cta { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem 1.2rem; }
+.ffp-beyond__cta .ffp-p { flex-basis: 100%; margin-top: 0.6rem; }
+.ffp-refs { margin: 4rem 0 0; padding: 1.5rem 0 0 1.2rem; border-top: 1.5px solid rgba(243, 243, 243, 0.4); font-size: 0.82rem; line-height: 1.5; opacity: 0.88; }
+.ffp-refs li + li { margin-top: 0.4rem; }
+.ffp-refs a { color: inherit; }
+
+.site-footer--floff { --footer-bg: #0A4429; }
+
+/* ---------- Narrower screens ---------- */
+/* Floff's strip gets narrower, and the windows give it room. */
+@media (max-width: 1100px) {
+  .floff-page { --floff-col: 300px; }
+  .ffp-cols, .ffp-beyond .ffp-cols { grid-template-columns: 1fr; }
+  .ffp-sees { grid-template-columns: 1fr; }
+}
+/* Short screens: the menu bar labels go, the dock shrinks. */
+@media (max-height: 760px) {
+  .floff-page { --dock-h: 62px; }
+  .ffd-dock__app { width: 40px; height: 40px; }
+  .ffd-dock__sep { height: 34px; }
+}
+
+/* Phones: no desktop to speak of. The wallpaper stays, the dock and menu
+   bar go, the windows run full width, and Floff keeps its corner (above
+   the site's bottom bar). */
+@media (max-width: 768px) {
+  .floff-page { --menubar-h: 0px; --dock-h: 0px; --floff-col: 100%; }
+  .ffd-menubar, .ffd-traymenu, .ffd-dock { display: none; }
+  .ffd__content { padding: 2rem 1.1rem 6rem; }
+  .ffp-chap { padding: 9vh 0; }
+  .ffp-hero { min-height: calc(var(--ffd-h) - 6rem); align-items: flex-start; padding-top: 10vh; }
+  .ffd-floff { right: 0; bottom: 0; width: 100%; max-width: 380px; height: min(640px, var(--ffd-h)); }
+  .ffd-floff__hint { right: 120px; bottom: 60px; }
+  /* Touch: "Tap me", and the menu opens on a tap (there's no hover). */
+  .ffd-floff { height: min(600px, var(--ffd-h)); }
+  .ffp-principles { grid-template-columns: 1fr; }
+  .ffp-principles li:nth-child(2), .ffp-principles li:nth-child(4) { margin-top: 0; }
+  .note, .note--eel { margin: 0 0 2rem; max-width: none; }
+  .ffp-tools li { flex-direction: column; align-items: flex-start; }
+  .win__title { margin-right: 0; text-align: left; }
+  .ffd-notes { top: 0.7rem; }
+}
+
+/* ---------- Very Dark ---------- */
+html[data-theme="dark"] .ffd {
+  --wall: #1F1414; --sweep-1: #2A1A1A; --sweep-2: #3D2222; --sweep-3: #171011;
+  --win: #F7F6F6;
+  --doodle-ink: rgba(169, 102, 102, 0.22);
+}
+html[data-theme="dark"] .ffd[data-wall] { --wall: #231717; --sweep-1: #2D0F06; --sweep-2: #371919; --sweep-3: #1A1111; }
+html[data-theme="dark"] .ffp-hero__kicker { color: #A96666; }
+html[data-theme="dark"] .ffp-beyond { background: #1A1111; }
+html[data-theme="dark"] .ffp-beyond h2, html[data-theme="dark"] .ffp-beyond .ffp-eyebrow,
+html[data-theme="dark"] .ffp-beyond strong { color: #A96666; }
+html[data-theme="dark"] .ffp-quote { border-color: #A96666; }
+html[data-theme="dark"] .site-footer--floff { --footer-bg: #171011; }
+
+/* ---------- Reduced motion ---------- */
+/* A finished, still desktop: no drifting sweeps, nothing ticking in. */
+@media (prefers-reduced-motion: reduce) {
+  .ffd__wall, .ffd__sweep, .ffd__doodle, .ffd__night, .ffd-dock, .ffd-note, .ffd-floff__hint { transition: none !important; animation: none !important; }
+  .ffd__sweep { transform: none !important; }
+  .win--moment .mock-term p { opacity: 1; transform: none; transition: none; }
+  .mock-chat__caret { animation: none; }
+}
+
+/* ---------- Very Official (text-only view, js/gov.js) ---------- */
+.gov-floff-h3 { margin: 1.6rem 0 0.4rem; font-size: 1.15rem; font-weight: 600; }

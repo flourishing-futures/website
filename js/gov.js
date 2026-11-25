@@ -1020,6 +1020,38 @@
     ];
   }
 
+  // Floff (unlisted, direct link only; deliberately not in PAGES). The
+  // desktop and Floff itself are left out: each chapter becomes a plain
+  // section of its headings, paragraphs and tools, in reading order.
+  function pageFloff() {
+    function prose(sec) {
+      return $$('h2, h3, .ffp-p, .ffp-tools li, .ffp-quote, .ffp-refs li', sec).map(function (el) {
+        if (el.closest('.win__mock')) return '';
+        if (el.tagName === 'H2') return '<h2 class="gov-h2">' + esc(text(el)) + '</h2>';
+        if (el.tagName === 'H3') return '<h3 class="gov-floff-h3">' + esc(text(el)) + '</h3>';
+        if (el.matches('.ffp-tools li')) {
+          var name = text($('b', el)), rest = text(el).replace(name, '').replace(/Try it$/, '').trim();
+          return '<p class="gov-prose__p"><strong>' + esc(name) + '.</strong> ' + esc(rest) + '</p>';
+        }
+        if (el.closest('.ffp-tools')) return '';
+        return '<p class="gov-prose__p">' + esc(text(el)) + '</p>';
+      }).join('');
+    }
+    return [
+      function () {
+        return hero({
+          crumb: 'Floff', eyebrow: 'A Flourishing Futures Lab experiment', title: text('.ffp-hero__title'),
+          lead: [text('.ffp-hero__tag'), 'Coming soon.']
+        });
+      },
+      function () {
+        return $$('.ffp-gov').map(function (sec) {
+          return section(eyebrow(text($('.ffp-eyebrow', sec))) + '<div class="gov-prose">' + prose(sec) + '</div>', 'gov-section--rule');
+        }).join('');
+      }
+    ];
+  }
+
   /* ---------- Page detection (DOM landmarks, so "/" works too) ---------- */
   function detect() {
     if ($('#hero')) return { label: 'Home', build: pageHome };
@@ -1028,6 +1060,7 @@
     if ($('.cmty-hero')) return { label: 'Community', build: pageCommunity };
     if ($('.res-hero')) return { label: 'Insights', build: pageResources };
     if ($('.merch-hero')) return { label: 'Merchandise', build: pageMerch };
+    if ($('.floff-page')) return { label: 'Floff', build: pageFloff };
     return null;
   }
 
