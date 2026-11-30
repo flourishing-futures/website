@@ -1372,10 +1372,10 @@ html[data-theme="dark"] .things__doodle--dark { display: block; }
   flex-shrink: 0;
 }
 
-/* Initiative credit, right side. Live text (Newsreader regular). */
+/* Initiative credit, right side. Live text (GT Maru medium). */
 .site-footer__credit {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1rem;
   line-height: 1.2;
   color: var(--field-ink);
@@ -2697,7 +2697,7 @@ html[data-theme="dark"] .things__doodle--dark { display: block; }
 
 /* ============================================================
    LAB PAGE
-   Single-screen "Meet the AI Lab / Coming soon" hero on the green
+   Single-screen "Meet the AI Lab" hero, then the experiments, on the green
    field — two-colour brush-doodle parallax (mirrors .about-hero__*),
    a riso grain overlay, and Flofu docked over a transparent footer.
    ============================================================ */
@@ -2813,15 +2813,6 @@ html[data-theme="dark"] .site-footer--lab { --lab-field: var(--green); }   /* th
   margin: 0;
   max-width: min(22ch, 100%);
 }
-.lab-hero__soon {
-  font-family: var(--font-display);
-  font-weight: 900;
-  color: #7FE0B0;   /* mint: in the field's family, not a blue that fights it */
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  font-size: 1.05rem;
-  margin: 0.4rem 0;
-}
 .lab-hero__cta {
   font-family: var(--font-display);
   font-weight: 700;
@@ -2837,6 +2828,236 @@ html[data-theme="dark"] .site-footer--lab { --lab-field: var(--green); }   /* th
   text-underline-offset: 3px;
 }
 .lab-hero__chat:hover { color: var(--lime); }
+
+/* --- Lab experiments ------------------------------------------------------
+   One full-bleed panel per experiment (text left, key image right), each in
+   its own brand colour. On wide, tall screens every panel pins under the nav
+   and the next slides over it like cards on a bench; the page script sets
+   --cover (0→1 as the next panel covers this one) and --arrive (0→1 as this
+   one slides in). Numbers come from a CSS counter, and the open slot at the
+   end (.lab-next) is always numbered one past the last experiment. */
+.lab-exps { counter-reset: lab-exp; }
+.lab-exp {
+  counter-increment: lab-exp;
+  position: relative;
+  display: grid;
+  grid-template-columns: 38.5% 1fr;
+  min-height: 34rem;
+  background: var(--exp-bg, var(--red));
+  color: var(--exp-ink, var(--field-ink));
+  border-top: 1.5px solid var(--black);
+}
+.lab-exp--red    { --exp-bg: var(--red); }
+.lab-exp--blue   { --exp-bg: var(--blue); }
+.lab-exp--purple { --exp-bg: #6500BE; }
+.lab-exp--yellow { --exp-bg: var(--yellow); --exp-ink: var(--black); --exp-num: var(--blue); }
+/* The shade that falls on a panel as the next one slides over it. */
+.lab-exp::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #000;
+  opacity: calc(var(--cover, 0) * 0.4);
+  pointer-events: none;
+  z-index: 2;
+}
+@media (min-width: 901px) and (min-height: 620px) {
+  .lab-exp {
+    position: sticky;
+    top: 62px;   /* under the sticky nav, same allowance as .lab-hero */
+    height: calc(100vh - 62px);
+    height: calc(100svh - 62px);
+    min-height: 0;
+  }
+}
+/* The button sits right under the copy (not at the panel's foot): the next
+   panel slides up from below, so the bottom of a pinned panel is the first
+   part to be covered. */
+.lab-exp__text {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: flex-start;
+  gap: 2.2rem;
+  padding: clamp(1.75rem, 2.6vw, 2.75rem) clamp(1.5rem, 2.4vw, 2.5rem);
+  min-width: 0;
+}
+/* A hand-drawn sketch behind each panel's copy, tone on tone (see the
+   per-experiment rules below). The sketch is a transparent WebP used as a mask,
+   so its ink is a CSS colour and can follow the theme. */
+.lab-exp__text { position: relative; overflow: hidden; }
+.lab-exp__text::before {
+  content: '';
+  position: absolute;
+  left: var(--sk-x, 0);
+  top: var(--sk-y, 0);
+  width: var(--sk-w, 100%);
+  aspect-ratio: var(--sk-ratio, 1);
+  background: var(--sk-ink, transparent);
+  -webkit-mask: var(--sk) center / contain no-repeat;
+          mask: var(--sk) center / contain no-repeat;
+  pointer-events: none;
+}
+.lab-exp__text > * { position: relative; }
+#second-look {
+  --sk: url('../img/lab-sketch-second-look.webp');
+  --sk-ratio: 1100 / 965;
+  --sk-ink: #FF6691;
+  --sk-x: -1%;
+  --sk-y: 7.2rem;
+  --sk-w: 101%;
+}
+#floff {
+  --sk: url('../img/lab-sketch-floff.webp');
+  --sk-ratio: 800 / 1196;
+  --sk-ink: #0056AB;
+  --sk-x: 9%;
+  --sk-y: 2.2rem;
+  --sk-w: 80%;
+}
+html[data-theme="dark"] #second-look { --sk-ink: #3A2222; }
+html[data-theme="dark"] #floff { --sk-ink: #2B2130; }
+.lab-exp__copy::before {
+  content: counter(lab-exp, decimal-leading-zero);
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1;
+  color: var(--exp-num, var(--lime));
+  margin-bottom: 0.9rem;
+}
+.lab-exp__title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2.9rem, 4.7vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  color: inherit;
+  margin: 0;
+}
+.lab-exp__tag {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.6rem, 2.3vw, 2.15rem);
+  line-height: 1.02;
+  margin: 0.5rem 0 1.6rem;
+  max-width: 20ch;
+}
+.lab-exp__body {
+  font-family: var(--font-body);
+  font-size: 1.05rem;
+  line-height: 1.6;
+  margin: 0;
+  max-width: 38ch;
+}
+/* Not live yet: an outline pill that does nothing but wobble (and gets a line
+   from Flofu). Once a product ships, swap it for a .btn link. */
+.lab-exp__soon {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1;
+  color: inherit;
+  background: transparent;
+  border: 1.5px solid currentColor;
+  border-radius: 100px;
+  padding: 0.85rem 1.4rem;
+  cursor: default;
+}
+.lab-exp__soon:hover,
+.lab-exp__soon:focus-visible { animation: lab-soon-wobble 0.5s ease; }
+.lab-exp__soon:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
+@keyframes lab-soon-wobble {
+  0%, 100% { transform: none; }
+  25% { transform: rotate(-4deg); }
+  60% { transform: rotate(3deg); }
+}
+.lab-exp__go { align-self: flex-start; }
+.lab-exp__media {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  border-left: 1.5px solid var(--black);
+  background: var(--black);
+}
+.lab-exp__media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: var(--focus, 50% 50%);
+  transform: scale(calc(1.06 - 0.06 * var(--arrive, 1)));
+  transform-origin: var(--focus, 50% 50%);
+}
+
+/* The open slot after the last experiment: an empty, dashed card that asks
+   for the next one. Not pinned, so it slides over the last panel. */
+.lab-next {
+  counter-increment: lab-exp;
+  position: relative;
+  z-index: 3;
+  background: var(--white);
+  border-top: 1.5px solid var(--black);
+  padding: clamp(3rem, 7vw, 5.5rem) 1.5rem;
+  display: flex;
+  justify-content: center;
+}
+.lab-next__cta {
+  position: relative;
+  max-width: 44rem;
+  width: 100%;
+  margin: 0;
+  padding: 3.2rem 2rem 2.6rem;
+  border: 2px dashed var(--red);
+  border-radius: 28px;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(1.1rem, 1.7vw, 1.35rem);
+  line-height: 1.4;
+  color: var(--red);
+}
+.lab-next__cta::before {
+  content: counter(lab-exp, decimal-leading-zero);
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translate(-50%, -55%);
+  padding: 0 0.6rem;
+  background: var(--white);
+  font-weight: 900;
+  font-size: 1.6rem;
+  line-height: 1;
+}
+.lab-next__chat {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lab-next__chat:hover { color: var(--blue); }
+
+@media (max-width: 900px) {
+  .lab-exp { grid-template-columns: 1fr; min-height: 0; }
+  .lab-exp__text { gap: 1.8rem; padding: 2.25rem 1.5rem 2.5rem; }
+  /* Image first, then its copy: image, copy, image, copy… */
+  .lab-exp__media { order: -1; border-left: 0; border-bottom: 1.5px solid var(--black); aspect-ratio: 16 / 10; }
+  .lab-exp__text::before { width: min(var(--sk-w, 100%), 30rem); }
+}
+@media (max-width: 768px) {
+  .lab-next { padding-bottom: calc(clamp(3rem, 7vw, 5.5rem) + 50px); }   /* clear the fixed bottom nav */
+}
+@media (prefers-reduced-motion: reduce) {
+  .lab-exp__soon:hover, .lab-exp__soon:focus-visible { animation: none; }
+  .lab-exp__media img { transform: none; }
+}
+html[data-theme="dark"] .lab-exp { border-top-color: #3A2626; }
+html[data-theme="dark"] .lab-exp__media { border-color: #3A2626; }
+html[data-theme="dark"] .lab-next { background: var(--section-accent); border-top-color: #3A2626; }
+html[data-theme="dark"] .lab-next__cta { color: var(--field-ink); border-color: var(--title-color); }
+html[data-theme="dark"] .lab-next__cta::before { background: var(--section-accent); color: var(--title-color); }
+html[data-theme="dark"] .lab-next__chat:hover { color: var(--lime); }
 
 /* Lab footer: its own solid green bar below the hero (same pattern as the
    home/about footers — a colour band with the shared white top rule), so the

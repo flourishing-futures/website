@@ -381,10 +381,10 @@ a {
   flex-shrink: 0;
 }
 
-/* Initiative credit, right side. Live text (Newsreader regular). */
+/* Initiative credit, right side. Live text (GT Maru medium). */
 .site-footer__credit {
-  font-family: var(--font-serif);
-  font-weight: 400;
+  font-family: var(--font-display);
+  font-weight: 500;
   font-size: 1rem;
   line-height: 1.2;
   color: var(--field-ink);

@@ -743,20 +743,33 @@
       if (a) a.parentNode.removeChild(a);
       ask = text(c);
     }
-    var status = text('.lab-hero__soon') || 'Coming soon';
+    // Experiments, in page order. A panel whose button is a real link is live.
+    var exps = $$('.lab-exp').map(function (el) {
+      var go = $('a.lab-exp__go', el);
+      return {
+        eyebrow: go ? 'Available' : 'Coming soon',
+        muted: !go,
+        title: text($('.lab-exp__title', el)),
+        body: text($('.lab-exp__tag', el)) + ' ' + text($('.lab-exp__body', el)),
+        href: go ? go.getAttribute('href') : null
+      };
+    });
 
     return [
       function () {
         return hero({ crumb: 'Lab', eyebrow: text('.lab-hero__label'), title: text('.lab-hero__title'), compact: true });
       },
       function () {
+        return exps.length ? section(head('Experiments', 'Our experiments'), 'gov-section--rule gov-section--flush') + rows(exps) : '';
+      },
+      function () {
         var link = chat ? '<a class="gov-link" href="' + esc(chat.getAttribute('href')) + '">' + esc(text(chat)) + '</a>' : '';
         return section(
-          notice('<p><strong>Status: ' + esc(status) + '.</strong> ' + esc(ask) + ' ' + link + '</p>') +
+          notice('<p>' + esc(ask) + ' ' + link + '</p>') +
           head('Service details') +
           kv([
             ['Service', 'Design and Innovation'],
-            ['Status', pill(status, 'amber')]
+            ['Experiments', esc(String(exps.length))]
           ], 'Lab service details'),
           'gov-section--rule');
       }
