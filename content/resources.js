@@ -27,6 +27,42 @@
 window.SITE_CONTENT = window.SITE_CONTENT || {};
 window.SITE_CONTENT.resources = [
   {
+    "title": "The Gulf Is Putting AI Models to the Test on Local Customs and Language",
+    "source": "Rest of World",
+    "category": "Stories",
+    "date": "2026-12-07",
+    "body": [
+      "Can an AI understand you if it doesn't know how to behave in a majlis? Gulf labs are building their own tests for local dialects and etiquette, and smaller, locally built models often outperform global ones. A reminder that serving people well means meeting them in their own language and culture."
+    ],
+    "cta": { "text": "Read", "href": "https://restofworld.org/2026/gulf-labs-arabic-ai-chatbots/" },
+    "keywords": ["rest of world", "gulf", "uae", "qatar", "saudi arabia", "arabic", "dialects", "local language", "culture", "customs", "benchmarks", "evaluation", "sovereign ai", "localisation"],
+    "image": { "src": "photos/res-gulf-dialects.webp", "alt": "A hand-written classroom chart of Arabic letters and numerals pinned to a pale green wall, with a wooden pointer resting across it" }
+  },
+  {
+    "title": "Wellbeing and AI Use: A Study of 2,000 Claude Users",
+    "source": "Anthropic",
+    "category": "Research",
+    "date": "2026-12-02",
+    "body": [
+      "Does using AI more make us better or worse off? Following 2,000 people over six months, this study finds that how we use AI matters far more than how much. Intentional use goes hand in hand with higher wellbeing, but confidence in their own abilities fell three times faster among 18–24-year-olds. A rare longitudinal look at capability, not just productivity."
+    ],
+    "cta": { "text": "Read", "href": "https://www.anthropic.com/research/wellbeing-ai-use" },
+    "keywords": ["anthropic", "claude", "wellbeing", "longitudinal study", "intentional use", "capability", "self-knowledge", "relationships", "young adults", "dependence", "skills", "agency"],
+    "image": { "src": "photos/res-wellbeing-ai-use.webp", "alt": "A collage of a painted mountain lake at dusk, dotted with circles of old handwritten script and framed by a border of bright green dots" }
+  },
+  {
+    "title": "Youth Loneliness in AI Time",
+    "source": "Esade",
+    "category": "Research",
+    "date": "2026-11-26",
+    "body": [
+      "If chatbots offer \"synthetic intimacy\", what would AI designed for real connection look like? This report names the risks of an \"attachment economy\", then proposes design principles built on reciprocity, friction and presence. Its case: relational wellbeing, not engagement, is what we should be designing for."
+    ],
+    "cta": { "text": "Read", "href": "https://esade.edu/faculty-research/en/institute-social-innovation/publication/youth-loneliness-in-ai-time-from-the-diagnosis-synthetic" },
+    "keywords": ["esade", "soredi", "loneliness", "young people", "youth", "synthetic intimacy", "attachment economy", "ai companions", "relational wellbeing", "design framework", "friction", "connection"],
+    "image": { "src": "photos/res-youth-loneliness.webp", "alt": "A collage of black hands making heart shapes among rows of computer chips and red, heart-shaped painted stones", "credit": "Jenny Kidd &amp; Synthetic Pasts / Better Images of AI / CC-BY 4.0" }
+  },
+  {
     "title": "AI Conquered Chess. What Happened Next Should Give Us Hope",
     "source": "The Guardian",
     "category": "Stories",
@@ -61,6 +97,30 @@ window.SITE_CONTENT.resources = [
     "cta": { "text": "Read", "href": "https://aeon.co/essays/what-would-parenting-by-ai-look-like" },
     "keywords": ["aeon", "essay", "philosophy", "parenting", "children", "care", "companionship", "attachment", "child development", "ai companions", "flourishing"],
     "image": { "src": "photos/res-parenting-by-ai.webp", "alt": "A young girl in a dim room, her face half in shadow, looking down at the phone in her hands" }
+  },
+  {
+    "title": "Friendship in an Online-Offline World",
+    "source": "Digital Wellness Lab & Gallup",
+    "category": "Research",
+    "date": "2026-11-18",
+    "body": [
+      "A third of young people across 16 countries have used AI as a friend or companion, and those who do report more loneliness. Yet 93% still have a close in-person friend, and those friendships remain the strongest. A large survey of what AI can't replace in young people's lives."
+    ],
+    "cta": { "text": "Read", "href": "https://digitalwellnesslab.org/pulse-surveys/friendship-in-an-online-offline-world/" },
+    "keywords": ["gallup", "boston children's hospital", "digital wellness lab", "friendship", "young people", "youth", "loneliness", "ai companions", "belonging", "wellbeing", "survey", "online friends"],
+    "image": { "src": "photos/res-friendship-online-offline.webp", "alt": "An illustration of two friends laughing together in a museum of old technology, one holding up a phone with a chatbot open", "credit": "Ada Jušić &amp; Eleonora Lima (KCL) / Better Images of AI / CC-BY 4.0" }
+  },
+  {
+    "title": "‘Human’: Tom McClelland on the Word of the Year",
+    "source": "University of Cambridge",
+    "category": "Opinions",
+    "date": "2026-11-18",
+    "body": [
+      "In a year dominated by AI, the word that defined 2026 was \"human\". A Cambridge philosopher reflects on why, arguing that nothing about AI's future is inevitable, and that what we choose to value about being human is still up to us."
+    ],
+    "cta": { "text": "Read", "href": "https://www.hps.cam.ac.uk/news/human-word-of-the-year" },
+    "keywords": ["cambridge", "cambridge dictionary", "word of the year", "human", "philosophy", "tom mcclelland", "humanity", "meaning", "language", "what it means to be human"],
+    "image": { "src": "photos/res-word-human.webp", "alt": "A flat illustration of a woman writing in a notebook beside a small easel showing a book cover marked ‘100% human’, on a navy and teal background" }
   },
   {
     "title": "Can Luxury's Hand-Drawn Holiday Campaigns Really Rebuff AI?",
@@ -121,6 +181,18 @@ window.SITE_CONTENT.resources = [
     "cta": { "text": "Read", "href": "https://cnalifestyle.channelnewsasia.com/living/singapore-artists-protect-work-generative-ai-590851" },
     "keywords": ["cna lifestyle", "cna", "singapore", "artists", "illustration", "craft", "generative ai", "copyright", "ownership", "creative education", "art"],
     "image": { "src": "photos/res-sg-artists.webp", "alt": "An illustration of a raised human fist gripping a paintbrush inside a tablet screen, surrounded by robotic hands holding styluses" }
+  },
+  {
+    "title": "HumanAgencyBench: Evaluating How AI Assistants Support Human Agency",
+    "source": "Findings of EMNLP 2026",
+    "category": "Research",
+    "date": "2026-10-30",
+    "body": [
+      "What would it mean for an AI assistant to protect our agency, not just answer our questions? This benchmark scores leading models on six behaviours, from asking clarifying questions to leaving important decisions with the person. Today's assistants offer only low-to-moderate support, and more capable models don't reliably do better."
+    ],
+    "cta": { "text": "Read", "href": "https://aclanthology.org/2026.findings-emnlp.730/" },
+    "keywords": ["emnlp", "acl", "benchmark", "human agency", "evaluation", "ai assistants", "llms", "clarifying questions", "value manipulation", "decision-making", "learning", "social boundaries"],
+    "image": { "src": "photos/res-human-agency-bench.webp", "alt": "A watercolour of a huge crowd beneath a neural network strung out from an ivory tower, a few people reaching up to pull it down to them", "credit": "Jamillah Knowles &amp; We and AI / Better Images of AI / CC-BY 4.0" }
   },
   {
     "title": "Generative AI and the Temporary Upskilling of Knowledge Workers",
