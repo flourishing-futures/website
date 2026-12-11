@@ -2899,6 +2899,14 @@ html[data-theme="dark"] .site-footer--lab { --lab-field: var(--green); }   /* th
   pointer-events: none;
 }
 .lab-exp__text > * { position: relative; }
+#you-and-ai {
+  --sk: url('../img/lab-sketch-you-and-ai.webp');
+  --sk-ratio: 1000 / 939;
+  --sk-ink: #4E0096;
+  --sk-x: 4%;
+  --sk-y: 6.5rem;
+  --sk-w: 92%;
+}
 #second-look {
   --sk: url('../img/lab-sketch-second-look.webp');
   --sk-ratio: 1100 / 965;
@@ -2915,6 +2923,8 @@ html[data-theme="dark"] .site-footer--lab { --lab-field: var(--green); }   /* th
   --sk-y: 2.2rem;
   --sk-w: 80%;
 }
+html[data-theme="dark"] .lab-exp--purple { --exp-bg: #1C1322; }
+html[data-theme="dark"] #you-and-ai { --sk-ink: #33233F; }
 html[data-theme="dark"] #second-look { --sk-ink: #3A2222; }
 html[data-theme="dark"] #floff { --sk-ink: #2B2130; }
 .lab-exp__copy::before {
