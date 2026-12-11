@@ -668,6 +668,13 @@
     }, 3000);
   }
 
+  function cmtyMetaHtml(item) {
+    var lines = [];
+    if (item.when) lines.push('<strong>When:</strong> ' + item.when);
+    if (item.where) lines.push('<strong>Where:</strong> ' + item.where);
+    return lines.length ? '<p class="cmty-card__meta">' + lines.join('<br>') + '</p>' : '';
+  }
+
   function renderCmtyUpcoming(item) {
     var mount = document.getElementById('cmtyUpcoming');
     if (!mount) return;
@@ -688,7 +695,7 @@
         '<div class="lately-card__content">' +
           '<h2 class="lately-card__heading">' + item.title + '</h2>' +
           bodyHtml +
-          '<p class="cmty-card__meta"><strong>When:</strong> ' + item.when + '<br><strong>Where:</strong> ' + item.where + '</p>' +
+          cmtyMetaHtml(item) +
           '<div><a href="' + href + '"' + extAttr(href) + ' class="btn btn--green">' + item.cta.text + '</a></div>' +
         '</div>' +
         imageHtml +

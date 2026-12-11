@@ -806,9 +806,9 @@
           '<div class="gov-prose">' + body + '</div>' +
           kv([
             ['When', esc(noEmoji(up.when)) || 'To be confirmed'],
-            ['Where', esc(noEmoji(up.where)) || 'To be confirmed'],
-            ['Registration', up.cta ? btn(up.cta.text || 'RSVP', up.cta.href) : 'To be confirmed']
-          ], 'Event details'),
+            up.where === undefined ? null : ['Where', esc(noEmoji(up.where)) || 'To be confirmed'],
+            [(up.cta && up.cta.label) || 'Registration', up.cta ? btn(up.cta.text || 'RSVP', up.cta.href) : 'To be confirmed']
+          ].filter(Boolean), 'Event details'),
           'gov-section--rule', 'gov-upcoming');
       },
       function () {

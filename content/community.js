@@ -12,8 +12,10 @@
     title    — event name (HTML allowed, e.g. <br>)
     body     — array of paragraph strings
     when     — human date string (e.g. "21 Oct, 2026")
-    where    — location string (e.g. "TBD")
-    cta      — { text, href }   (renders a green RSVP-style button)
+    where    — optional location string (e.g. "TBD"); omit to hide the line
+    cta      — { text, href, label? } (renders a green RSVP-style button;
+               label names the link row in the Government view, default
+               "Registration")
     image    — optional { src, srcMobile?, fit?, alt }; OMIT to render the
                blue placeholder panel. srcMobile (e.g. a landscape cut) is
                swapped in on narrow screens where the image stacks above the
@@ -36,24 +38,21 @@
 window.SITE_CONTENT = window.SITE_CONTENT || {};
 window.SITE_CONTENT.community = {
   "upcoming": {
-    // Official listing + graphics: https://luma.com/4i3zx1pt (copy excerpted
-    // from the Luma description). The poster carries its own title/date, so
-    // it's shown whole (fit: contain): portrait cut beside the text, landscape
-    // cut (srcMobile) when the card stacks and the image sits on top.
-    "title": "Conscious Builder Community #3:<br>The Design Edition: Principles &amp; Practice",
+    // Showing the recap of our latest gathering (section labelled
+    // "Recently..." in community.html) while the next activity is planned.
+    // Recap post: Design Practice blog. No venue in the post, so "where" is
+    // omitted and the meta line shows only the date.
+    "title": "Conscious Builder Community #3:<br>The Design Edition, in recap",
     "body": [
-      "What if human-first AI wasn't just something we believed in, but something we designed?",
-      "For our third gathering, we're shifting gears from study and measurement to design and action. Together with Design Practice, we're inviting designers and design-minded product owners and builders to explore what human-first AI could look like in practice.",
-      "Come ready to learn, argue, and help shape a more intentional future for AI."
+      "Our third gathering with Design Practice and the NUS AI4SG Lab moved from study and measurement to design and action.",
+      "Between an exhibition of provocations and new research from Asst Prof Lee Yi-Chieh on what conversational AI does to the people who use it, the room drafted our community's first human-first design commitments, one \u201cWe believe\u2026 even if\u2026\u201d at a time.",
+      "Catch up on the six provocations, what came out of the Design Garage, and what's next."
     ],
-    "when": "Wed, 2 Dec 2026, 2–5pm",
-    "where": "To be announced",
-    "cta": { "text": "RSVP", "href": "https://luma.com/4i3zx1pt" },
+    "when": "Wed, 2 Dec 2026",
+    "cta": { "text": "Catch Up", "label": "Recap", "href": "https://public.practice.gto.tech.gov.sg/blog/conscious-builder-community-event-summary" },
     "image": {
-      "src": "photos/session3-design-portrait.webp",
-      "srcMobile": "photos/session3-design-landscape.webp",
-      "fit": "contain",
-      "alt": "Conscious Builder Community Session 03 — The Design Edition: Principles & Practice. Flourishing Futures × Design Practice, Wednesday 2 December 2026, 2–5pm"
+      "src": "photos/session3-recap.webp",
+      "alt": "Participants sit in a close circle at the Design Edition, chatting and reading their \u201cWrite a Commitment\u201d worksheets."
     }
   },
 
