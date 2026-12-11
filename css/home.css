@@ -2982,7 +2982,8 @@ html[data-theme="dark"] #floff { --sk-ink: #2B2130; }
   border-left: 1.5px solid var(--black);
   background: var(--black);
 }
-.lab-exp__media img {
+.lab-exp__media img,
+.lab-exp__media video {
   display: block;
   width: 100%;
   height: 100%;
@@ -3050,7 +3051,8 @@ html[data-theme="dark"] #floff { --sk-ink: #2B2130; }
 }
 @media (prefers-reduced-motion: reduce) {
   .lab-exp__soon:hover, .lab-exp__soon:focus-visible { animation: none; }
-  .lab-exp__media img { transform: none; }
+  .lab-exp__media img,
+  .lab-exp__media video { transform: none; }
 }
 html[data-theme="dark"] .lab-exp { border-top-color: #3A2626; }
 html[data-theme="dark"] .lab-exp__media { border-color: #3A2626; }
