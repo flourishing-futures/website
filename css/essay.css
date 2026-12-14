@@ -1,0 +1,611 @@
+/* ============================================================
+   Flourishing Futures: long-form essay page
+   (morethanmachines.html, loaded after css/styles.css)
+
+   An editorial reading layout in the spirit of magazine long-form:
+   Newsreader for headline and body, GT Maru for the small playful
+   labels, Atkinson Hyperlegible Next for captions and UI text.
+
+   The page borrows the site's art direction where it helps reading:
+   flat full-bleed colour fields behind the flat-backed illustrations
+   (eyedropped from each image, so the art floats in its own field),
+   the four key colours as chapter markers, 1.5px rules and no shadows.
+
+   Layout is one named grid (.essay-body) so any child can sit in the
+   text column, break out to the wide column or go full-bleed:
+     full | wide | text | wide | full
+   ============================================================ */
+
+.essay-page {
+  /* Paper and ink */
+  --paper: #FCFBF8;        /* a touch warmer than --white, kinder for long reading */
+  --ink: #1B1B1B;
+  --ink-soft: #5A5650;     /* captions, byline meta */
+  --rule: #1B1B1B;
+
+  /* Measure: ~65 characters at the body size */
+  --text: 42rem;
+  --wide: 68rem;
+  --gutter: 1.25rem;
+
+  /* Body size scales gently from phone (18px) to desktop (~21px) */
+  --body-size: clamp(1.125rem, 1.02rem + 0.42vw, 1.3125rem);
+
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.essay-page .site-nav { background: var(--paper); }
+
+.essay-page ::selection { background: var(--lime); color: var(--ink); }
+
+/* ------------------------------------------------------------
+   Reading progress strip (top of the window, above the nav)
+   ------------------------------------------------------------ */
+.essay-progress {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 4px;
+  z-index: 1000;
+  pointer-events: none;
+}
+.essay-progress__bar {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--progress, var(--red));
+  transform: scaleX(0);
+  transform-origin: 0 50%;
+  transition: background-color 0.4s ease;
+}
+
+/* ------------------------------------------------------------
+   Nav mark: names the current chapter in the nav's spare right
+   column (desktop only), once the headline has scrolled away.
+   ------------------------------------------------------------ */
+.essay-navmark { display: none; }
+
+@media (min-width: 1100px) {
+  .essay-navmark {
+    grid-column: 3;
+    justify-self: end;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    max-width: 100%;
+    min-width: 0;
+    font-family: var(--font-display);
+    font-weight: 500;
+    font-size: 0.8rem;
+    letter-spacing: -0.005em;
+    color: var(--ink);
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    pointer-events: none;
+  }
+  .essay-navmark.is-on { opacity: 1; transform: none; pointer-events: auto; }
+  .essay-navmark__dot {
+    flex: none;
+    width: 0.7rem; height: 0.7rem;
+    border-radius: 50%;
+    background: var(--progress, var(--red));
+    transition: background-color 0.4s ease;
+  }
+  .essay-navmark__label {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+/* ------------------------------------------------------------
+   Grid: full | wide | text | wide | full
+   ------------------------------------------------------------ */
+.essay-body,
+.essay-head {
+  display: grid;
+  grid-template-columns:
+    [full-start] minmax(var(--gutter), 1fr)
+    [wide-start] minmax(0, calc((var(--wide) - var(--text)) / 2))
+    [text-start] min(var(--text), 100% - var(--gutter) * 2) [text-end]
+    minmax(0, calc((var(--wide) - var(--text)) / 2)) [wide-end]
+    minmax(var(--gutter), 1fr) [full-end];
+}
+.essay-body > *,
+.essay-head > * { grid-column: text; }
+
+/* ------------------------------------------------------------
+   Headline
+   ------------------------------------------------------------ */
+.essay-head {
+  padding-top: clamp(3rem, 7vw, 6.5rem);
+  padding-bottom: clamp(2rem, 4vw, 3.25rem);
+  text-align: center;
+}
+.essay-head > .essay-title,
+.essay-head > .essay-dek { grid-column: wide; }
+
+.essay-kicker {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: clamp(1.5rem, 3vw, 2.25rem);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  line-height: 1;
+}
+.essay-kicker__tag {
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--white);
+  background: var(--red);
+  border-radius: 100px;
+  padding: 0.5em 1em 0.45em;
+}
+.essay-kicker__series { font-weight: 500; color: var(--ink); }
+
+.essay-title {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  margin: 0 auto;
+  text-wrap: balance;
+}
+.essay-title__main {
+  display: block;
+  font-size: clamp(3.1rem, 1.4rem + 7.2vw, 8rem);
+  line-height: 0.92;
+  letter-spacing: -0.025em;
+}
+.essay-title__sub {
+  display: block;
+  margin: 0.5em auto 0;
+  max-width: 19em;
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(1.45rem, 1rem + 1.9vw, 2.55rem);
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.essay-dek {
+  margin: clamp(1.5rem, 3vw, 2.25rem) auto 0;
+  max-width: 36rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.15rem, 1.02rem + 0.5vw, 1.4rem);
+  line-height: 1.45;
+  color: var(--ink-soft);
+  text-wrap: pretty;
+}
+
+.essay-byline {
+  margin-top: clamp(1.75rem, 3.5vw, 2.5rem);
+  padding-top: 1.1rem;
+  border-top: 1.5px solid var(--rule);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.4rem 1.5rem;
+  text-align: left;
+}
+.essay-byline__who strong { font-weight: 700; }
+.essay-byline__org { display: block; color: var(--ink-soft); }
+.essay-byline__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 560px) {
+  .essay-byline { flex-direction: column; align-items: center; text-align: center; }
+  .essay-byline__meta { justify-content: center; }
+}
+
+/* "Copy link" / "Copy citation": text-like buttons */
+.essay-copy {
+  font: inherit;
+  color: var(--blue);
+  background: none;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+.essay-copy:hover { color: var(--red); }
+.essay-copy.is-done { color: var(--green); text-decoration: none; }
+.essay-copy:focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; border-radius: 2px; }
+
+/* ------------------------------------------------------------
+   Figures
+   ------------------------------------------------------------ */
+.fig { margin: 0; }
+.fig img { width: 100%; height: auto; }
+
+.fig__cap {
+  margin-top: 0.75rem;
+  font-family: var(--font-body);
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+  max-width: var(--text);
+  text-wrap: pretty;
+}
+.fig__title { font-weight: 700; color: var(--ink); }
+.fig__credit {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  opacity: 0.85;
+}
+
+/* Hero: edge to edge, cropped gently on very wide or short windows */
+.fig--hero { margin-bottom: clamp(3rem, 6vw, 5rem); }
+.fig--hero img {
+  height: min(52vw, 82vh);
+  min-height: 15rem;
+  object-fit: cover;
+  object-position: 50% 45%;
+}
+.fig--hero .fig__cap {
+  max-width: calc(var(--wide));
+  margin: 0.8rem auto 0;
+  padding: 0 var(--gutter);
+}
+
+/* Colour field: a full-bleed band in the illustration's own background
+   colour, so the art reads as part of the page rather than a box on it. */
+.fig--field {
+  background: var(--field);
+  padding: clamp(2.25rem, 6vw, 5.5rem) var(--gutter) clamp(1.5rem, 3.5vw, 2.75rem);
+  border-top: 1.5px solid var(--rule);
+  border-bottom: 1.5px solid var(--rule);
+}
+.fig--field img {
+  width: auto;
+  max-width: min(100%, 980px);
+  max-height: min(74vh, 720px);
+  margin: 0 auto;
+  /* Feather the edges into the field: the scans aren't perfectly flat
+     (paper tone, slight vignettes), so a hard edge would show as a box.
+     Tune per figure with --feather-x / --feather-top / --feather-bottom. */
+  -webkit-mask-image:
+    linear-gradient(to right, transparent, #000 var(--feather-x, 5%), #000 calc(100% - var(--feather-x, 5%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--feather-top, 5%), #000 calc(100% - var(--feather-bottom, 5%)), transparent);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to right, transparent, #000 var(--feather-x, 5%), #000 calc(100% - var(--feather-x, 5%)), transparent),
+    linear-gradient(to bottom, transparent, #000 var(--feather-top, 5%), #000 calc(100% - var(--feather-bottom, 5%)), transparent);
+  mask-composite: intersect;
+}
+.fig--field .fig__cap {
+  max-width: 980px;
+  margin: 1.1rem auto 0;
+  color: var(--field-cap);
+}
+.fig--field .fig__title { color: inherit; }
+.fig--field-dark { border-color: var(--field); }
+
+/* Wide: breaks out of the text column */
+.fig--wide {
+  grid-column: wide;
+  margin: clamp(2rem, 4vw, 3.25rem) 0;
+}
+.fig--wide .fig__cap { margin-left: 0; }
+@media (min-width: 1180px) {
+  /* Captions line up with the text column above and below the figure */
+  .fig--wide .fig__cap { margin-left: calc((var(--wide) - var(--text)) / 2); }
+}
+
+/* ------------------------------------------------------------
+   Body copy
+   ------------------------------------------------------------ */
+.essay-body {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-size: var(--body-size);
+  line-height: 1.66;
+  font-weight: 400;
+  font-kerning: normal;
+  font-variant-ligatures: common-ligatures;
+  hanging-punctuation: first;
+  -webkit-font-smoothing: antialiased;
+}
+/* Scale is set on the grid; captions and other UI inside it opt back out */
+.essay-body .fig__cap { font-size: 0.875rem; }
+
+.essay-body > p {
+  margin: 0 0 1.25em;
+  text-wrap: pretty;
+}
+.essay-body em { font-style: italic; }
+
+/* The opening paragraph + drop cap */
+.has-dropcap::first-letter {
+  float: left;
+  font-size: 4.6em;
+  line-height: 0.82;
+  font-weight: 500;
+  padding: 0.06em 0.09em 0 0;
+  color: var(--red);
+}
+@supports (initial-letter: 4) or (-webkit-initial-letter: 4) {
+  .has-dropcap::first-letter {
+    float: none;
+    font-size: inherit;
+    line-height: inherit;
+    padding: 0;
+    -webkit-initial-letter: 4;
+    initial-letter: 4;
+    margin-right: 0.12em;
+  }
+}
+
+/* The question the essay sets itself */
+.essay-question {
+  font-size: 1.22em;
+  line-height: 1.45;
+  letter-spacing: -0.005em;
+  margin-top: 1.75em !important;
+  margin-bottom: clamp(3.5rem, 7vw, 5.5rem) !important;
+  padding-left: 1.1em;
+  border-left: 1.5px solid var(--red);
+}
+
+/* First words of each chapter */
+.lead-in {
+  font-variant-caps: all-small-caps;
+  letter-spacing: 0.05em;
+  font-weight: 500;
+}
+
+/* Statements: the essay's own one-line paragraphs, given room */
+.essay-statement {
+  grid-column: wide !important;
+  justify-self: center;
+  max-width: 34rem;
+  margin: 1.5em 0 1.35em !important;
+  padding: 1.15em 0 0;
+  border-top: 1.5px solid var(--rule);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.55rem, 1.05rem + 1.9vw, 2.35rem);
+  line-height: 1.22;
+  letter-spacing: -0.012em;
+  text-align: center;
+  text-wrap: balance;
+  position: relative;
+}
+.essay-statement::before {
+  /* the chapter's colour dot, sitting on the rule */
+  content: "";
+  position: absolute;
+  top: calc(-0.55rem - 0.75px);
+  left: 50%;
+  width: 1.1rem; height: 1.1rem;
+  margin-left: -0.55rem;
+  border-radius: 50%;
+  background: var(--ch, var(--red));
+  border: 1.5px solid var(--rule);
+}
+
+/* ------------------------------------------------------------
+   Chapters
+   ------------------------------------------------------------ */
+.chapter { margin: 0; }
+.chapter > .essay-body { padding-bottom: clamp(1.5rem, 3vw, 2.5rem); }
+
+.chapter__head {
+  text-align: center;
+  margin: clamp(2.75rem, 6vw, 4.5rem) 0 clamp(1.75rem, 3.5vw, 2.5rem);
+}
+.essay-body--after-text .chapter__head { margin-top: clamp(1.75rem, 3.5vw, 2.5rem); }
+
+.chapter__num {
+  display: inline-grid;
+  place-items: center;
+  min-width: 2.7rem;
+  height: 2.7rem;
+  padding: 0 0.7rem;
+  border-radius: 100px;
+  background: var(--ch);
+  color: var(--ch-ink);
+  border: 1.5px solid var(--rule);
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  margin-bottom: 1.1rem;
+}
+.chapter__title {
+  font-family: var(--font-serif);
+  font-optical-sizing: auto;
+  font-weight: 400;
+  font-size: clamp(2.05rem, 1.35rem + 2.8vw, 3.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+.chapter__sub {
+  display: block;
+  margin-top: 0.4em;
+  font-style: italic;
+  font-weight: 300;
+  font-size: 0.52em;
+  line-height: 1.2;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+
+/* Chapter III opens on a wide figure rather than a colour field */
+.essay-body--after-text { padding-top: clamp(0.5rem, 2vw, 1.5rem); }
+.essay-body--after-text > .fig--wide:first-child { margin-top: 0; }
+.fig--framed img { background: var(--frame); }
+
+/* ------------------------------------------------------------
+   Ending
+   ------------------------------------------------------------ */
+.endmark {
+  display: inline-flex;
+  gap: 0.18em;
+  margin-left: 0.45em;
+  vertical-align: 0.02em;
+}
+.endmark i {
+  width: 0.42em; height: 0.42em;
+  border-radius: 50%;
+  display: block;
+}
+.endmark i:nth-child(1) { background: var(--red); }
+.endmark i:nth-child(2) { background: var(--yellow); }
+.endmark i:nth-child(3) { background: var(--green); }
+.endmark i:nth-child(4) { background: var(--blue); }
+
+/* A small hop when the reader reaches the end (one of the site's
+   "extra flourishes"; delete this block to remove it). */
+@media (prefers-reduced-motion: no-preference) {
+  .endmark.is-reached i { animation: endmark-hop 0.6s cubic-bezier(0.3, 1.6, 0.5, 1) both; }
+  .endmark.is-reached i:nth-child(2) { animation-delay: 0.07s; }
+  .endmark.is-reached i:nth-child(3) { animation-delay: 0.14s; }
+  .endmark.is-reached i:nth-child(4) { animation-delay: 0.21s; }
+}
+@keyframes endmark-hop {
+  0%   { transform: translateY(0) scale(1, 1); }
+  35%  { transform: translateY(-0.45em) scale(0.9, 1.1); }
+  70%  { transform: translateY(0) scale(1.15, 0.85); }
+  100% { transform: translateY(0) scale(1, 1); }
+}
+
+/* Coda: about, citation, image credits */
+.essay-coda {
+  padding: clamp(1.5rem, 3vw, 2.5rem) 0 clamp(3rem, 6vw, 4.5rem);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+.coda-block {
+  padding: 1.25rem 0;
+  border-top: 1.5px solid var(--rule);
+}
+.coda-block p + p,
+.coda-block p + button { margin-top: 0.6rem; }
+.coda-label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  margin-bottom: 0.45rem;
+}
+.coda-cite {
+  font-family: var(--font-serif);
+  font-size: 1.02rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.coda-small { color: var(--ink-soft); font-size: 0.875rem; }
+.coda-small a,
+.coda-block a { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.coda-small a:hover { color: var(--red); }
+.essay-copy--pill {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  text-decoration: none;
+  border: 1.5px solid var(--rule);
+  border-radius: 100px;
+  padding: 0.45em 1em;
+  color: var(--ink);
+  transition: transform 0.15s ease;
+}
+.essay-copy--pill:hover { color: var(--ink); transform: scale(1.04); }
+.essay-copy--pill.is-done { background: var(--lime); color: var(--blue); }
+
+/* Invitation band */
+.essay-invite {
+  background: var(--blue);
+  color: var(--white);
+  padding: clamp(3.5rem, 8vw, 6.5rem) var(--gutter);
+  text-align: center;
+}
+.essay-invite__inner { max-width: 40rem; margin: 0 auto; }
+.essay-invite__eyebrow {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--yellow);
+  margin-bottom: 0.9rem;
+}
+.essay-invite__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.4rem, 1.5rem + 4vw, 4.5rem);
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.essay-invite__text {
+  margin: 1.1rem auto 0;
+  max-width: 32rem;
+  font-family: var(--font-serif);
+  font-size: clamp(1.1rem, 1rem + 0.4vw, 1.3rem);
+  line-height: 1.5;
+  opacity: 0.92;
+}
+.essay-invite__actions {
+  margin-top: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+}
+.essay-invite .btn--ghost {
+  background: transparent;
+  color: var(--white);
+  box-shadow: inset 0 0 0 1.5px var(--white);
+}
+.essay-invite .btn--ghost:hover { box-shadow: none; }
+
+/* ------------------------------------------------------------
+   Small screens
+   ------------------------------------------------------------ */
+@media (max-width: 768px) {
+  .essay-progress { height: 3px; }
+  .fig--field { padding-left: 0; padding-right: 0; }
+  .fig--field .fig__cap { padding: 0 var(--gutter); }
+  .fig--wide { grid-column: full; }
+  .fig--wide .fig__cap { padding: 0 var(--gutter); }
+  .essay-statement { grid-column: text !important; }
+  .essay-question { padding-left: 0.9em; }
+}
+@media (max-width: 560px) {
+  @supports (initial-letter: 3) or (-webkit-initial-letter: 3) {
+    .has-dropcap::first-letter { -webkit-initial-letter: 3; initial-letter: 3; }
+  }
+}
+
+/* ------------------------------------------------------------
+   Print: a clean paper copy
+   ------------------------------------------------------------ */
+@media print {
+  .essay-progress, .site-nav, .mobile-menu, .essay-invite, .site-footer,
+  .essay-copy, .fig--field .fig__credit { display: none !important; }
+  .essay-page { background: #fff; }
+  .essay-body { font-size: 11pt; }
+  .fig--field { background: none; border: 0; padding: 0; }
+  .fig, .essay-statement, .chapter__head { break-inside: avoid; }
+  .chapter__head { break-after: avoid; }
+}

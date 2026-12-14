@@ -1,7 +1,7 @@
 {
   "rewrites": [
     {
-      "source": "/:page(about|the-lab|community|resource-centre|drops|flofffordesktop)",
+      "source": "/:page(about|the-lab|community|resource-centre|drops|flofffordesktop|morethanmachines)",
       "destination": "/:page.html"
     }
   ]
