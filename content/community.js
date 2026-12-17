@@ -59,6 +59,17 @@ window.SITE_CONTENT.community = {
   // Event photos, shown at a fixed height with natural (aspect-preserving)
   // width in the auto-scrolling ticker. Resized copies live in photos/up-to/.
   "gallery": [
+    // Conscious Builder Community #3: The Design Edition (2 Dec 2026)
+    { "src": "photos/up-to/up-24.webp", "alt": "Two participants present their group\u2019s \u201cDifference & Plurality\u201d commitments, hand-written on a large poster." },
+    { "src": "photos/up-to/up-17.webp", "alt": "A researcher speaks under a slide asking \u201cDoes AI\u2019s personality change us?\u201d, showing how people\u2019s self-ratings shift after chatting with AI." },
+    { "src": "photos/up-to/up-19.webp", "alt": "Two participants sit cross-legged on the floor, talking over a worksheet in a softly lit room." },
+    { "src": "photos/up-to/up-25.webp", "alt": "Participants smile and hold up their phones during a group activity." },
+    { "src": "photos/up-to/up-21.webp", "alt": "Participants in a circle of chairs read and discuss their \u201cWrite a Commitment\u201d worksheets." },
+    { "src": "photos/up-to/up-16.webp", "alt": "Attendees sit on tiered benches along a metal shelving wall, listening to a talk." },
+    { "src": "photos/up-to/up-22.webp", "alt": "A participant hand-writes a \u201cWe believe\u2026 even if\u2026\u201d commitment on a large sheet of paper." },
+    { "src": "photos/up-to/up-20.webp", "alt": "Small groups sit on beanbags and the floor discussing their worksheets, beside a wall of sticky notes." },
+    { "src": "photos/up-to/up-23.webp", "alt": "A participant laughs during a group conversation." },
+    { "src": "photos/up-to/up-18.webp", "alt": "Attendees on tiered seating listen intently during a talk." },
     { "src": "photos/up-to/up-01.webp", "alt": "Conscious Builders community session" },
     { "src": "photos/up-to/up-02.webp", "alt": "Conscious Builders community session" },
     { "src": "photos/up-to/up-03.webp", "alt": "Conscious Builders community session" },

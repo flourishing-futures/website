@@ -2483,6 +2483,33 @@ html[data-theme="dark"] .things__doodle--dark { display: block; }
   background: #FCFBF8;   /* the essay's --paper */
   color: #1B1B1B;
   padding: 6rem 1.5rem;
+  overflow: hidden;      /* the squiggle runs past the thumbnail; never past the band */
+}
+/* The thumbnail sits on a green hand-drawn squiggle that loops out past its
+   edges, like the scribbles behind the other About sections. */
+.about-essay__media {
+  position: relative;
+  isolation: isolate;
+}
+/* A green brush stroke turned on its side as a base under the thumbnail,
+   tilted and pulled to the left so it pokes out below and to the side. Painted
+   through a mask so Dark can recolour it. Sized off the thumbnail's width
+   (cqw), so it stays a base at every breakpoint. */
+.about-essay__media { container-type: inline-size; }
+.about-essay__squiggle {
+  --base-w: 112cqw;    /* the stroke's visual width (its length, on its side) */
+  --peek: 4.5rem;      /* how far it shows below the thumbnail */
+  position: absolute;
+  z-index: 0;
+  height: var(--base-w);
+  aspect-ratio: 1158 / 1589;
+  left: 36%;
+  top: calc(100% + var(--peek) - var(--base-w) * 0.3644);   /* 0.3644 = half its turned height / width */
+  transform: translate(-50%, -50%) rotate(-74deg);
+  background: var(--green);
+  pointer-events: none;
+  -webkit-mask: url("../img/about-essay-squiggle.svg?v=20261217") center / 100% 100% no-repeat;
+  mask: url("../img/about-essay-squiggle.svg?v=20261217") center / 100% 100% no-repeat;
 }
 .about-essay__inner {
   max-width: 1080px;
@@ -2496,7 +2523,9 @@ html[data-theme="dark"] .things__doodle--dark { display: block; }
    so the two columns match instead of a short strip floating in space. */
 .about-essay__art {
   position: relative;
+  z-index: 1;
   display: block;
+  height: 100%;
   overflow: hidden;
   border-radius: 6px;
 }
@@ -2561,6 +2590,8 @@ html[data-theme="dark"] .things__doodle--dark { display: block; }
   .about-essay { padding: 4rem 1.5rem 4.5rem; }
   .about-essay__inner { grid-template-columns: 1fr; gap: 2.25rem; }
   .about-essay__art img { position: static; height: auto; }
+  .about-essay__media { margin: 0 1rem; }
+  .about-essay__squiggle { --base-w: 92cqw; --peek: 2.5rem; }
   .about-essay__body { font-size: 1rem; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -3502,11 +3533,12 @@ html[data-theme="dark"] .about-drive__title,
 html[data-theme="dark"] .about-drive__body,
 html[data-theme="dark"] .about-drive__label,
 html[data-theme="dark"] .about-drive__essay a,
-html[data-theme="dark"] .about-why__label { color: var(--field-ink); }
+html[data-theme="dark"] .about-why__label { color: var(--field-ink); }   /* (both are green in Default) */
 /* The essay band: Dark's dimmed warm parchment (as the front Lately card),
    so it still steps out of the near-black fields around it. */
 html[data-theme="dark"] .about-essay { background: #D6CBC2; }
-html[data-theme="dark"] .about-essay__label { background: #8A3F3C; }   /* (both are green in Default) */
+html[data-theme="dark"] .about-essay__label { background: #8A3F3C; }
+html[data-theme="dark"] .about-essay__squiggle { background: #5C3634; }
 /* About sunrise: back to the dark red-brown field, and a faint ember glow
    instead of the bright orange sky. */
 html[data-theme="dark"] .about-hero,

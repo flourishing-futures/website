@@ -283,7 +283,12 @@
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var el = e.target, vis = e.isIntersecting;
+        // Hysteresis: in at 15% visible, out only once fully gone. A single
+        // cut-off would loop when a section rests on it (the out pose drops
+        // 26px, back across the line, in, up, out…), e.g. at the page foot.
+        var el = e.target;
+        var vis = e.intersectionRatio >= 0.14 || (el._ffIn === true && e.isIntersecting);
+        el._ffIn = vis;
         if (el.hasAttribute('data-reveal-lines')) {
           var parts = el.querySelectorAll('.reveal-line > span');
           Array.prototype.forEach.call(parts, function (s, i) {
@@ -294,7 +299,7 @@
           el.classList.toggle('is-in', vis);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: [0, 0.15], rootMargin: '0px 0px -8% 0px' });
 
     Array.prototype.forEach.call(
       document.querySelectorAll('[data-reveal], [data-reveal-lines]'),

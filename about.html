@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Atkinson+Hyperlegible+Next:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="css/home.css?v=20261217essay2">
+  <link rel="stylesheet" href="css/home.css?v=20261217base">
   <link rel="stylesheet" href="css/transitions.css?v=20260102theme10">
   <link rel="stylesheet" href="css/gov.css?v=20261014close">
   <script src="js/page-transitions.js?v=20261008perf"></script>
@@ -370,11 +370,14 @@
        go to, not another programme section. Between two blues on purpose. -->
   <section class="about-essay" aria-labelledby="aboutEssayTitle">
     <div class="about-essay__inner">
-      <a class="about-essay__art" href="morethanmachines.html" tabindex="-1" aria-hidden="true" data-reveal>
-        <img src="photos/essay-hero-table-1200.webp?v=20261214"
-             srcset="photos/essay-hero-table-1200.webp?v=20261214 1200w, photos/essay-hero-table-2400.webp?v=20261214 2400w"
-             sizes="(max-width: 860px) 100vw, 1100px" width="1200" height="627" loading="lazy" decoding="async" alt="">
-      </a>
+      <div class="about-essay__media">
+        <span class="about-essay__squiggle" aria-hidden="true"></span>
+        <a class="about-essay__art" href="morethanmachines.html" tabindex="-1" aria-hidden="true" data-reveal>
+          <img src="photos/essay-hero-table-1200.webp?v=20261214"
+               srcset="photos/essay-hero-table-1200.webp?v=20261214 1200w, photos/essay-hero-table-2400.webp?v=20261214 2400w"
+               sizes="(max-width: 860px) 100vw, 1100px" width="1200" height="627" loading="lazy" decoding="async" alt="">
+        </a>
+      </div>
       <div class="about-essay__copy">
         <p class="about-essay__label" data-reveal>Founding essay</p>
         <h2 class="about-essay__title" id="aboutEssayTitle" data-reveal>More Than Machines</h2>
@@ -623,7 +626,12 @@
 
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        var el = e.target, vis = e.isIntersecting;
+        // Hysteresis: in at 15% visible, out only once fully gone. A single
+        // cut-off would loop when a section rests on it (the out pose drops
+        // 26px, back across the line, in, up, out…), e.g. at the page foot.
+        var el = e.target;
+        var vis = e.intersectionRatio >= 0.14 || (el._ffIn === true && e.isIntersecting);
+        el._ffIn = vis;
         if (el.hasAttribute('data-reveal-lines')) {
           var parts = el.querySelectorAll('.reveal-line > span');
           Array.prototype.forEach.call(parts, function (s, i) {
@@ -634,7 +642,7 @@
           el.classList.toggle('is-in', vis);
         }
       });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
+    }, { threshold: [0, 0.15], rootMargin: '0px 0px -8% 0px' });
 
     Array.prototype.forEach.call(
       document.querySelectorAll('[data-reveal], [data-reveal-lines]'),
