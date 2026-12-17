@@ -2255,6 +2255,7 @@ html[data-theme="dark"] .things__doodle--dark { display: block; }
   .about-drive__label { margin-bottom: 1.2rem; }
   .about-drive__title { font-size: 1.5rem; line-height: 1.15; margin-bottom: 1.25rem; }
   .about-drive__body { font-size: 0.9rem; line-height: 1.5; margin-bottom: 0.875rem; }
+  .about-drive__essay { font-size: 0.9rem; margin-top: 1.25rem; }
 }
 
 /* The text column sits above the plant; transparent to the pointer except the
@@ -2282,6 +2283,23 @@ html[data-theme="dark"] .things__doodle--dark { display: block; }
 }
 .about-drive__label { color: #003615; }
 .about-drive__cta { margin-top: 2rem; }
+/* A quiet way into the essay under the North Star (the band near the foot of
+   the page is the main one). */
+.about-drive__essay {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1rem;
+  line-height: 1.5;
+  margin: 1.75rem auto 0;
+}
+.about-drive__essay a {
+  pointer-events: auto;
+  color: #003615;
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.2em;
+}
+.about-drive__essay a:hover { text-decoration-thickness: 3px; }
 
 /* ---- 3. "Why here, why now?" (blue, 3 numbered columns) ---- */
 .about-why {
@@ -2458,6 +2476,96 @@ html[data-theme="dark"] .things__doodle--dark { display: block; }
   .about-close { padding: 4rem 1.5rem 4.5rem; }
   .about-close__body { font-size: 1rem; }
   .about-close__ctas { flex-direction: column; align-items: center; margin-left: 0; margin-right: 0; }
+}
+
+/* ---- 6b. The essay (paper band, in the essay page's own colours) ---- */
+.about-essay {
+  background: #FCFBF8;   /* the essay's --paper */
+  color: #1B1B1B;
+  padding: 6rem 1.5rem;
+}
+.about-essay__inner {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 4rem;
+  align-items: stretch;
+}
+/* Desktop: the (wide) art fills the copy's full height, cropped to cover,
+   so the two columns match instead of a short strip floating in space. */
+.about-essay__art {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  border-radius: 6px;
+}
+.about-essay__art img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 55%;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.about-essay__art:hover img { transform: scale(1.02); }
+.about-essay__label {
+  display: inline-block;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.8rem;
+  line-height: 1;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+  background: var(--red);   /* the essay's kicker tag */
+  border-radius: 100px;
+  padding: 0.5em 1em 0.45em;
+  margin-bottom: 1.25rem;
+}
+.about-essay__title {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  font-size: clamp(2.6rem, 1.6rem + 3vw, 4.25rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin-bottom: 1.5rem;
+}
+.about-essay__body {
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+.about-essay__question {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 500;
+  font-size: clamp(1.3rem, 1.1rem + 0.6vw, 1.6rem);
+  line-height: 1.25;
+  margin-top: 1.25rem;
+}
+.about-essay__meta {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: #5A5650;   /* the essay's --ink-soft */
+  margin-top: 1.25rem;
+  padding-top: 1.1rem;
+  border-top: 1.5px solid #1B1B1B;
+}
+.about-essay__cta { margin-top: 2rem; }
+@media (max-width: 860px) {
+  .about-essay { padding: 4rem 1.5rem 4.5rem; }
+  .about-essay__inner { grid-template-columns: 1fr; gap: 2.25rem; }
+  .about-essay__art img { position: static; height: auto; }
+  .about-essay__body { font-size: 1rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-essay__art img { transition: none; }
+  .about-essay__art:hover img { transform: none; }
 }
 
 /* ---- 5. "We work to develop..." (blue, green scribble + outcomes box) ---- */
@@ -3393,7 +3501,12 @@ html[data-theme="dark"] .succ__outline  { fill: #8A514E; }
 html[data-theme="dark"] .about-drive__title,
 html[data-theme="dark"] .about-drive__body,
 html[data-theme="dark"] .about-drive__label,
-html[data-theme="dark"] .about-why__label { color: var(--field-ink); }   /* (both are green in Default) */
+html[data-theme="dark"] .about-drive__essay a,
+html[data-theme="dark"] .about-why__label { color: var(--field-ink); }
+/* The essay band: Dark's dimmed warm parchment (as the front Lately card),
+   so it still steps out of the near-black fields around it. */
+html[data-theme="dark"] .about-essay { background: #D6CBC2; }
+html[data-theme="dark"] .about-essay__label { background: #8A3F3C; }   /* (both are green in Default) */
 /* About sunrise: back to the dark red-brown field, and a faint ember glow
    instead of the bright orange sky. */
 html[data-theme="dark"] .about-hero,

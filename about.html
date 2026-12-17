@@ -36,7 +36,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,6..72,500&family=Atkinson+Hyperlegible+Next:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="css/home.css?v=20261211yai2">
+  <link rel="stylesheet" href="css/home.css?v=20261217essay2">
   <link rel="stylesheet" href="css/transitions.css?v=20260102theme10">
   <link rel="stylesheet" href="css/gov.css?v=20261014close">
   <script src="js/page-transitions.js?v=20261008perf"></script>
@@ -197,6 +197,9 @@
       </p>
       <p class="about-drive__body reveal-lines" data-reveal-lines>
         Through research, intentional design, institutional collaboration and community - this program aims to shape those choices and positive human-outcomes before these technologies harden into defaults.
+      </p>
+      <p class="about-drive__essay" data-reveal>
+        <a href="morethanmachines.html">Read the thinking behind it in our essay, <em>More Than Machines</em>&nbsp;<span aria-hidden="true">&rarr;</span></a>
       </p>
     </div>
   </section>
@@ -362,6 +365,27 @@
     </div>
   </section>
 
+  <!-- 6b. The essay: a paper-coloured band in the essay page's own colours
+       (css/essay.css), with its hero art, so it reads as a long read you can
+       go to, not another programme section. Between two blues on purpose. -->
+  <section class="about-essay" aria-labelledby="aboutEssayTitle">
+    <div class="about-essay__inner">
+      <a class="about-essay__art" href="morethanmachines.html" tabindex="-1" aria-hidden="true" data-reveal>
+        <img src="photos/essay-hero-table-1200.webp?v=20261214"
+             srcset="photos/essay-hero-table-1200.webp?v=20261214 1200w, photos/essay-hero-table-2400.webp?v=20261214 2400w"
+             sizes="(max-width: 860px) 100vw, 1100px" width="1200" height="627" loading="lazy" decoding="async" alt="">
+      </a>
+      <div class="about-essay__copy">
+        <p class="about-essay__label" data-reveal>Founding essay</p>
+        <h2 class="about-essay__title" id="aboutEssayTitle" data-reveal>More Than Machines</h2>
+        <p class="about-essay__body" data-reveal>We are in the midst of an extraordinary project to advance the capabilities of machines. But more intelligent machines do not guarantee more capable people, stronger communities or richer human lives.</p>
+        <p class="about-essay__question" data-reveal>What would it take to build towards those ambitions instead?</p>
+        <p class="about-essay__meta" data-reveal>On the thinking behind Flourishing Futures, the unexplored possibilities of AI, and the future we still have a hand in shaping.</p>
+        <p class="about-essay__cta" data-reveal><a href="morethanmachines.html" class="btn" aria-label="Read the essay, More Than Machines">Read</a></p>
+      </div>
+    </div>
+  </section>
+
   <!-- 7. Closing: what flourishing means to us, then three ways onward. Its own
        band (not inside "develop") so the critters and squiggle keep that
        section's edges and never sit behind this copy. -->
@@ -457,7 +481,7 @@
   </div>
 
   <script src="js/mobile-nav.js?v=20260918mob"></script>
-  <script src="js/gov.js?v=20261211recap"></script>
+  <script src="js/gov.js?v=20261217essay"></script>
   <script src="js/theme.js?v=20261003names3"></script>
   <script src="js/hero-tilt.js?v=20261006noios"></script>
   <script src="js/about-sunrise.js?v=20261008perf"></script>

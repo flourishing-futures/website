@@ -700,10 +700,12 @@
         var body = $$('.about-drive__body').map(function (p) {
           return '<p class="gov-prose__p">' + esc(text(p)) + '</p>';
         }).join('');
+        var essay = $('.about-drive__essay a');
         return section(
           eyebrow(text('.about-drive__label')) +
           '<p class="gov-statement">' + esc(text('.about-drive__title')) + '</p>' +
-          '<div class="gov-prose">' + body + '</div>', 'gov-section--rule');
+          '<div class="gov-prose">' + body + '</div>' +
+          (essay ? '<p class="gov-prose__p">' + textLink(text(essay).replace(/ *→$/, ''), essay.getAttribute('href')) + '</p>' : ''), 'gov-section--rule');
       },
       function () {
         if (!whatCols.length) return '';
@@ -715,6 +717,18 @@
         });
         if (!items.length) return '';
         return section(head(text('.about-develop__label'), 'Intended outcomes') + accordion(items), 'gov-section--rule');
+      },
+      function () {
+        if (!$('.about-essay')) return '';
+        var body = $$('.about-essay__body, .about-essay__question, .about-essay__meta').map(function (p) {
+          return '<p class="gov-prose__p">' + esc(text(p)) + '</p>';
+        }).join('');
+        var cta = $('.about-essay__cta a');
+        return section(
+          head(text('.about-essay__label'), text('.about-essay__title')) +
+          '<div class="gov-prose">' + body + '</div>' +
+          (cta ? '<p class="gov-hero__cta">' + btn(text(cta).replace(/ *→$/, ''), cta.getAttribute('href')) + '</p>' : ''),
+          'gov-section--rule');
       },
       function () {
         var body = $$('.about-close__body').map(function (p) {
