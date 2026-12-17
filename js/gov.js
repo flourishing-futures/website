@@ -325,7 +325,7 @@
   }
 
   function footer() {
-    var desc = attr('meta[name="description"]', 'content') || '';
+    var desc = attr('meta[name="ff-footer-blurb"]', 'content') || attr('meta[name="description"]', 'content') || '';
     var credit = text('.site-footer__credit') || 'An initiative by the GovTech Innovation Office';
     var updated = fmtDate(new Date(document.lastModified));
     return '<footer class="gov-footer"><div class="gov-wrap">' +

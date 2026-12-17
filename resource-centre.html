@@ -9,7 +9,9 @@
   <!-- Theme: a ?style=dark|gov link (or /gov/…, /dark/… via vercel.json) wins over the saved choice and is saved; otherwise use localStorage. -->
   <script>(function(){try{var t,q=/[?&]style=(dark|gov)(?=&|$)/i.exec(location.search);if(q){t=q[1].toLowerCase();try{localStorage.setItem('ff-theme',t)}catch(e){}try{history.replaceState(history.state,'',location.pathname+location.search.replace(/([?&])style=[^&]*&?/i,'$1').replace(/[?&]$/,'')+location.hash)}catch(e){}}else t=localStorage.getItem('ff-theme');if(t==='dark'||t==='gov')document.documentElement.setAttribute('data-theme',t);if(t==='gov'){var l=document.createElement('link');l.id='gov-font';l.rel='stylesheet';l.href='https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,600&display=swap';document.head.appendChild(l);}}catch(e){}})();</script>
   <title>Insights — Flourishing Futures</title>
-  <meta name="description" content="Articles, papers, frameworks and tools on AI and human possibility from the Flourishing Futures programme.">
+  <meta name="description" content="Research, essays and stories on AI and human flourishing, curated by Flourishing Futures, GovTech Singapore's programme on human-centred AI.">
+  <meta name="ff-footer-blurb" content="Articles, papers, frameworks and tools on AI and human possibility from the Flourishing Futures programme.">
+  <link rel="canonical" href="https://flourishingfutures.io/resource-centre.html">
   <link rel="icon" type="image/png" href="img/favicon.png">
   <link rel="apple-touch-icon" href="img/favicon.png">
   <!-- Social share (Open Graph + Twitter) -->
@@ -117,7 +119,7 @@
   <script src="content/resources.js?v=20261210scan"></script>
   <script src="js/render-content.js?v=20261211recap"></script>
   <script src="js/mobile-nav.js?v=20260918mob"></script>
-  <script src="js/gov.js?v=20261211recap"></script>
+  <script src="js/gov.js?v=20261217seo"></script>
   <script src="js/theme.js?v=20261003names3"></script>
   <script src="js/hero-tilt.js?v=20261006noios"></script>
   <script src="js/res-book.js?v=20261008perf"></script>

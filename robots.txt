@@ -1,0 +1,9 @@
+# Flourishing Futures: every page is open to search engines and AI answer
+# engines. Only the repo's own notes are kept out of results.
+User-agent: *
+Allow: /
+Disallow: /README.md
+Disallow: /design.md
+Disallow: /vercel.json
+
+Sitemap: https://flourishingfutures.io/sitemap.xml

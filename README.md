@@ -26,6 +26,7 @@ None of these quirks are strictly essential. That's sort of the point.
 | `the-lab.html` | The Lab: experiments and prototypes |
 | `resource-centre.html` | Insights (formerly the Resource Hub) |
 | `community.html` | Community and events |
+| `morethanmachines.html` | The essay *More Than Machines* (`/morethanmachines`), linked from About |
 | `flofffordesktop.html` | Floff, the desktop companion (unlisted for now, `/flofffordesktop`). A mock desktop stays on screen while the chapters scroll over it, with the real Floff in the corner (`floff-app/`, copied from the Floff project by its `npm run site`; don't edit it here) |
 
 ## How it's built
@@ -47,6 +48,16 @@ python3 -m http.server 8000
 ```
 
 Open it through the server rather than double-clicking the file, or a couple of the moving parts will sulk.
+
+### Search engines
+
+- `sitemap.xml` lists every public page. Add a line when a page goes public, and bump its `lastmod` when it changes a lot.
+- `robots.txt` leaves everything open (AI answer engines included) and only keeps these repo notes out of results.
+- Every page has one `<link rel="canonical">`. The main pages use their `.html` address (that's what the nav links to); the essay, drops and Floff pages use their short address.
+- Unlisted pages carry `<meta name="robots" content="noindex, nofollow">` and stay out of the sitemap.
+- Home and the essay carry `application/ld+json` blocks that tell search engines who we are (a GovTech Singapore programme).
+- Government mode prints the page description in its footer. Where the description was rewritten for search, `<meta name="ff-footer-blurb">` keeps the footer's original wording.
+- Floff's inline SVG path data is written in compact relative form. It's the same drawing, just smaller. If you paste in a fresh export, it'll work as is, only heavier.
 
 ### Deploying
 
