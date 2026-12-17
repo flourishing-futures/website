@@ -9,6 +9,9 @@
  *  - Read time: counted from the essay text, so it stays right as the
  *    copy is edited.
  *  - Copy link / Copy citation buttons.
+ *  - Arrivals: the headline sets itself word by word on load; the
+ *    question, statements, chapter heads, figures and invitation play
+ *    once as they scroll in (only when the reader allows motion).
  *  - The end mark's dots hop once when you reach the last line.
  * ------------------------------------------------------------------ */
 (function () {
@@ -136,6 +139,65 @@
       });
     });
   });
+
+  /* ---------- Motion: arrivals (styles in css/essay.css, "Motion") ----------
+   * html.essay-motion is set by the inline script in the head, only when the
+   * reader allows motion. Lines are split into words so they can arrive one at
+   * a time; each block plays once, as it scrolls in. */
+  if (root.classList.contains('essay-motion')) {
+    var SPLIT = '.essay-title__main, .essay-title__sub, .essay-question, .essay-statement, .chapter__title, .chapter__sub, .essay-invite__title';
+    var ARRIVE = '.essay-question, .essay-statement, .chapter__head, .fig:not(.fig--hero), .essay-invite';
+    var INTRO_DELAY = '0.4s'; // when arriving through a page transition, wait for the curtain
+
+    // Wrap each word of el's own text in <span.mw><span.mw__in>, numbering
+    // them for the stagger. Child elements (e.g. .chapter__sub) are left alone.
+    var splitWords = function (el) {
+      var n = 0;
+      Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+        if (node.nodeType !== 3) return;
+        var frag = document.createDocumentFragment();
+        node.nodeValue.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+          var outer = document.createElement('span');
+          var inner = document.createElement('span');
+          outer.className = 'mw';
+          inner.className = 'mw__in';
+          inner.style.setProperty('--i', n++);
+          inner.textContent = part;
+          outer.appendChild(inner);
+          frag.appendChild(outer);
+        });
+        node.parentNode.replaceChild(frag, node);
+      });
+    };
+    Array.prototype.forEach.call(document.querySelectorAll(SPLIT), splitWords);
+    root.classList.add('essay-motion-ready');
+
+    // Headline and hero play on load.
+    var hero = document.querySelector('.fig--hero');
+    if (document.querySelector('.ff-vt-wrap--open')) {
+      [head, hero].forEach(function (el) { if (el) el.style.setProperty('--m-intro', INTRO_DELAY); });
+    }
+    requestAnimationFrame(function () {
+      requestAnimationFrame(function () {
+        if (head) head.classList.add('is-in');
+        if (hero) hero.classList.add('is-in');
+      });
+    });
+
+    // Everything else plays as it scrolls in (or at once, if it's already
+    // above the window, e.g. after a reload part-way down).
+    var arrive = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting || en.boundingClientRect.bottom < 0) {
+          en.target.classList.add('is-in');
+          arrive.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: '0px 0px -10% 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll(ARRIVE), function (el) { arrive.observe(el); });
+  }
 
   /* ---------- End mark hop ---------- */
   var endmark = document.querySelector('.endmark');

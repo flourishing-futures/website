@@ -25,7 +25,10 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300..800;1,6..72,300..800&family=Atkinson+Hyperlegible+Next:wght@300..700&display=swap">
   <link rel="stylesheet" href="css/styles.css?v=20261130maru">
   <link rel="stylesheet" href="css/transitions.css?v=20260102theme10">
-  <link rel="stylesheet" href="css/essay.css?v=20261214draft">
+  <link rel="stylesheet" href="css/essay.css?v=20261217motion">
+  <!-- Arrivals (css/essay.css "Motion", js/essay.js): only when the reader allows
+       motion. If essay.js never runs, the page is shown as-is after 3s. -->
+  <script>(function(d){if(!window.matchMedia||matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;d.classList.add('essay-motion');setTimeout(function(){if(!d.classList.contains('essay-motion-ready'))d.classList.remove('essay-motion');},3000);})(document.documentElement);</script>
   <script src="js/page-transitions.js?v=20261008perf"></script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Article","headline":"More Than Machines: Human Possibilities and a Future Worth Designing For","description":"We are in the midst of an extraordinary project to advance the capabilities of machines. It is time we became equally ambitious about the development of people.","image":"https://flourishingfutures.io/photos/essay-og.jpg","inLanguage":"en-GB","datePublished":"2026-12-14","dateModified":"2026-12-17","author":{"@type":"Organization","@id":"https://flourishingfutures.io/#organization","name":"Flourishing Futures","url":"https://flourishingfutures.io/"},"publisher":{"@type":"Organization","@id":"https://flourishingfutures.io/#organization","name":"Flourishing Futures","logo":{"@type":"ImageObject","url":"https://flourishingfutures.io/img/og-image-square.png"}},"mainEntityOfPage":"https://flourishingfutures.io/morethanmachines","about":["human flourishing","artificial intelligence","human-centred AI","public service"]}
@@ -360,7 +363,7 @@
   </footer>
 
   <script src="js/mobile-nav.js?v=20260918mob"></script>
-  <script src="js/essay.js?v=20261214draft"></script>
+  <script src="js/essay.js?v=20261217motion"></script>
 
 </body>
 </html>
