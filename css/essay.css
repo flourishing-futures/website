@@ -515,6 +515,16 @@
   line-height: 1.5;
   overflow-wrap: anywhere;
 }
+/* Author sign-off: the magazine-style italic bio that closes the piece */
+.coda-bio {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  text-wrap: pretty;
+}
+.coda-bio strong { font-style: normal; font-weight: 700; }
+.coda-bio em { font-style: normal; }
 .coda-small { color: var(--ink-soft); font-size: 0.875rem; }
 .coda-small a,
 .coda-block a { color: var(--blue); text-decoration: underline; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
