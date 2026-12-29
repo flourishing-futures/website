@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- DRAFT, unlisted: reachable only by direct link. Not in the nav, sitemap or
+       Gov page list, and asks search engines not to index it. This page is
+       deliberately its own world (Knewave + Archivo, grain, 120 BPM), so it
+       doesn't load the site stylesheets or themes. -->
+  <meta name="robots" content="noindex, nofollow">
+  <script>(function(){var d=document.documentElement;d.classList.add('cv-js');if(!window.matchMedia('(prefers-reduced-motion: reduce)').matches)d.classList.add('cv-motion');if(!location.hash){d.classList.add('cv-gated');try{history.scrollRestoration='manual'}catch(e){}}setTimeout(function(){if(!d.classList.contains('cv-ready'))d.classList.add('cv-failsafe')},4000);})();</script>
+  <title>Where we stand: seven convictions for a more human future with AI — Flourishing Futures</title>
+  <meta name="description" content="Seven convictions for a more human future with AI, from the Conscious Builder Community. Opinionated on purpose. Not finished. Stand by them.">
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Flourishing Futures">
+  <meta property="og:title" content="Where we stand: seven convictions for a more human future with AI">
+  <meta property="og:description" content="Opinionated on purpose. Not finished. Stand by them.">
+  <meta property="og:image" content="https://flourishingfutures.io/img/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="preload" href="fonts/Knewave-Regular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/GTMaruRegular.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/convictions.css?v=20261218c">
+</head>
+<body class="cv">
+
+  <!-- Spray-ink filters for the Knewave headlines: bend and warp the outline,
+       soften it, then threshold it against grain so the edge breaks up like
+       overspray. The bend is kept small so the ripples can hug the letters.
+       Three strengths, picked per line by its rendered size (js/convictions.js).
+       The warp seed is nudged on the beat for a hand-drawn "boil". -->
+  <svg class="cv-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <filter id="spray-l" x="-8%" y="-45%" width="116%" height="190%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0024" numOctaves="1" seed="11" result="bend0"/>
+      <feDisplacementMap in="SourceGraphic" in2="bend0" scale="22" xChannelSelector="G" yChannelSelector="R" result="bent"/>
+      <feTurbulence class="cv-warp" type="fractalNoise" baseFrequency="0.009" numOctaves="2" seed="1" result="warp"/>
+      <feDisplacementMap in="bent" in2="warp" scale="18" xChannelSelector="R" yChannelSelector="G" result="w"/>
+      <feGaussianBlur in="w" stdDeviation="6" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="1" seed="4" result="g0"/>
+      <feColorMatrix in="g0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="g"/>
+      <feComposite in="b" in2="g" operator="arithmetic" k1="0" k2="1" k3="0.7" k4="-0.5" result="n"/>
+      <feComponentTransfer in="n" result="m"><feFuncA type="linear" slope="4.2" intercept="-1"/></feComponentTransfer>
+      <feMorphology in="w" operator="dilate" radius="8" result="c"/>
+      <feComposite in="c" in2="m" operator="in"/>
+    </filter>
+    <filter id="spray-m" x="-8%" y="-45%" width="116%" height="190%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.0036" numOctaves="1" seed="11" result="bend0"/>
+      <feDisplacementMap in="SourceGraphic" in2="bend0" scale="14" xChannelSelector="G" yChannelSelector="R" result="bent"/>
+      <feTurbulence class="cv-warp" type="fractalNoise" baseFrequency="0.014" numOctaves="2" seed="1" result="warp"/>
+      <feDisplacementMap in="bent" in2="warp" scale="11" xChannelSelector="R" yChannelSelector="G" result="w"/>
+      <feGaussianBlur in="w" stdDeviation="3.8" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.62" numOctaves="1" seed="4" result="g0"/>
+      <feColorMatrix in="g0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="g"/>
+      <feComposite in="b" in2="g" operator="arithmetic" k1="0" k2="1" k3="0.7" k4="-0.5" result="n"/>
+      <feComponentTransfer in="n" result="m"><feFuncA type="linear" slope="4.2" intercept="-1"/></feComponentTransfer>
+      <feMorphology in="w" operator="dilate" radius="6" result="c"/>
+      <feComposite in="c" in2="m" operator="in"/>
+    </filter>
+    <filter id="spray-s" x="-8%" y="-45%" width="116%" height="190%" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency="0.008" numOctaves="1" seed="11" result="bend0"/>
+      <feDisplacementMap in="SourceGraphic" in2="bend0" scale="5" xChannelSelector="G" yChannelSelector="R" result="bent"/>
+      <feTurbulence class="cv-warp" type="fractalNoise" baseFrequency="0.022" numOctaves="2" seed="1" result="warp"/>
+      <feDisplacementMap in="bent" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="w"/>
+      <feGaussianBlur in="w" stdDeviation="2" result="b"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="1" seed="4" result="g0"/>
+      <feColorMatrix in="g0" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 0 0 0 0" result="g"/>
+      <feComposite in="b" in2="g" operator="arithmetic" k1="0" k2="1" k3="0.7" k4="-0.5" result="n"/>
+      <feComponentTransfer in="n" result="m"><feFuncA type="linear" slope="4.2" intercept="-1"/></feComponentTransfer>
+      <feMorphology in="w" operator="dilate" radius="3" result="c"/>
+      <feComposite in="c" in2="m" operator="in"/>
+    </filter>
+  </svg>
+
+  <!-- Bar: logo, the seven (progress + jump links), sound, the beat. -->
+  <header class="cv-bar">
+    <a class="cv-bar__logo" href="index.html" aria-label="Flourishing Futures home"><span></span></a>
+    <nav class="cv-bar__seven" aria-label="The seven convictions">
+      <a href="#have-the-first" style="--bg:var(--c1)">1</a>
+      <a href="#keep-discovering" style="--bg:var(--c2)">2</a>
+      <a href="#no-alibi" style="--bg:var(--c3)">3</a>
+      <a href="#more-able" style="--bg:var(--c4)">4</a>
+      <a href="#back-to-each-other" style="--bg:var(--c5)">5</a>
+      <a href="#faster-is-not-a-future" style="--bg:var(--c6)">6</a>
+      <a href="#bigger-than-data" style="--bg:var(--c7)">7</a>
+    </nav>
+    <button class="cv-bar__sound" type="button" aria-pressed="false" id="cvSound">
+      <span class="cv-bar__beat" aria-hidden="true"></span>
+      <span class="cv-bar__soundlbl">Sound off</span>
+    </button>
+  </header>
+
+  <main>
+
+    <!-- ============ 0. Open: the chant, then the title ============ -->
+    <section class="cv-intro" id="top">
+      <div class="cv-intro__cut" id="cvCut" aria-hidden="true"><span class="cv-intro__word"></span></div>
+      <h1 class="cv-intro__title" id="cvTitle" data-wide="Seven|commitments|for human-|first AI" data-narrow="Seven|commit-|ments|for|human-|first|AI">Seven commitments for human-first AI</h1>
+      <div class="cv-gate" id="cvGate">
+        <button class="cv-enter" type="button" id="cvGo">Enter <svg class="cv-enter__arrow" viewBox="0 0 40 28" aria-hidden="true"><path d="M2 14h34M23 2l13 12-13 12"/></svg></button>
+      </div>
+      <div class="cv-intro__foot">
+        <div class="cv-intro__acts">
+          <button class="cv-intro__again" type="button" id="cvAgain">↻ Again</button>
+          <a class="cv-enter cv-intro__go" href="#stand">Take a stand <svg class="cv-enter__arrow cv-enter__arrow--down" viewBox="0 0 40 28" aria-hidden="true"><path d="M2 14h34M23 2l13 12-13 12"/></svg></a>
+        </div>
+      </div>
+      <div class="cv-tape cv-tape--flat" aria-hidden="true">
+        <div class="cv-tape__s"><span>Humans come first • Humans come first • Humans come first • Humans come first • Humans come first • Humans come first • Humans come first • Humans come first • </span></div>
+      </div>
+    </section>
+
+    <!-- ============ 1. Why this exists ============ -->
+    <section class="cv-pre" id="stand">
+      <h2 class="cv-pre__now"><span>Take a stand.</span></h2>
+
+      <p class="cv-pre__ask">What is worth protecting, nurturing or expanding in ourselves as AI becomes more capable? <mark>And what are we willing to trade off for it?</mark></p>
+
+      <div class="cv-pre__cols">
+        <p class="cv-pre__body">These seven convictions came out of a room of designers, technologists and practitioners: the third Conscious Builder Community, convened by the GovTech Innovation Office and Design Practice as part of Flourishing Futures. They are grounded in emerging research on AI and human flourishing, and in what our community lives with every day at work.</p>
+        <div class="cv-pre__lines">
+          <p>The rules of human–AI interaction are still being written.</p>
+          <p>That window will not stay open forever.</p>
+        </div>
+      </div>
+
+      <ol class="cv-lineup" aria-label="The seven convictions">
+        <li style="--bg:var(--c1);--ink:var(--k1)"><a href="#have-the-first"><i>01</i>Don't just have the final say. Have the first.</a></li>
+        <li style="--bg:var(--c2);--ink:var(--k2)"><a href="#keep-discovering"><i>02</i>The answer doesn't replace the discovery.</a></li>
+        <li style="--bg:var(--c3);--ink:var(--k3)"><a href="#no-alibi"><i>03</i>AI is not an alibi.</a></li>
+        <li style="--bg:var(--c4);--ink:var(--k4)"><a href="#more-able"><i>04</i>Being helped should leave us more able to help ourselves.</a></li>
+        <li style="--bg:var(--c5);--ink:var(--k5)"><a href="#back-to-each-other"><i>05</i>Good AI brings us back to each other.</a></li>
+        <li style="--bg:var(--c6);--ink:var(--k6)"><a href="#faster-is-not-a-future"><i>06</i>Faster is not a future.</a></li>
+        <li style="--bg:var(--c7);--ink:var(--k7)"><a href="#bigger-than-data"><i>07</i>The world is bigger than its training data.</a></li>
+      </ol>
+    </section>
+
+    <!-- ============ 2. The seven ============
+         Each: a call (our chant, drafted for this page), the conviction (from the
+         workshop posters, verbatim), the belief with its trade-off clause taped,
+         the question to ask out loud, the reasoning tucked away, then the stand
+         and the tear-off posters. data-wide / data-narrow = hand-set line breaks
+         for landscape vs portrait screens. -->
+
+    <section class="cv-c" id="have-the-first" data-n="1" data-tag="#HaveTheFirst" style="--bg:var(--c1);--ink:var(--k1);--paper:var(--p1)">
+      <div class="cv-c__top"><span class="cv-c__num">01<i>/07</i></span><button class="cv-c__tag" type="button">#HaveTheFirst</button></div>
+      <p class="cv-c__call" data-lines="More than proofreaders.|More than approvers.">More than proofreaders. More than approvers.</p>
+      <h2 class="cv-c__head" data-wide="Don't just have|the final say.|Have the first." data-narrow="Don't just|have the|final say.|Have the|first.">Don't just have the final say. Have the first.</h2>
+      <div class="cv-c__body">
+        <p class="cv-c__belief">We believe humans should have meaningful opportunities to originate, express and create, <mark class="cv-trade"><b>even when</b> AI could more quickly give us something to react to.</mark></p>
+        <div class="cv-c__ask"><span>Ask it out loud</span><p>What happens when humans become better and better editors, but less and less authors?</p></div>
+        <details class="cv-c__why"><summary>Why we believe this</summary><p>There is a fundamental difference between forming an opinion and selecting one, between creating something and refining something. We should be intentional about preserving opportunities for people to bring their imagination, personality, lived experiences and original thought into the world.</p></details>
+      </div>
+      <div class="cv-c__act"><button class="cv-hold" type="button" data-id="1"></button><div class="cv-tear" data-id="1"></div></div>
+    </section>
+
+    <div class="cv-tape" aria-hidden="true" style="--a:var(--k2)">
+      <div class="cv-tape__s"><span>Certainty is cheap • #KeepDiscovering • Certainty is cheap • #KeepDiscovering • Certainty is cheap • #KeepDiscovering • Certainty is cheap • #KeepDiscovering • Certainty is cheap • #KeepDiscovering • Certainty is cheap • #KeepDiscovering • </span></div>
+    </div>
+
+    <section class="cv-c" id="keep-discovering" data-n="2" data-tag="#KeepDiscovering" style="--bg:var(--c2);--ink:var(--k2);--paper:var(--p2)">
+      <div class="cv-c__top"><span class="cv-c__num">02<i>/07</i></span><button class="cv-c__tag" type="button">#KeepDiscovering</button></div>
+      <p class="cv-c__call" data-lines="Certainty|is cheap.">Certainty is cheap.</p>
+      <h2 class="cv-c__head" data-wide="The answer|doesn't replace|the discovery." data-narrow="The answer|doesn't|replace the|discovery.">The answer doesn't replace the discovery.</h2>
+      <div class="cv-c__body">
+        <p class="cv-c__belief">We believe AI should expand our ability to discover, explore and entertain different possibilities, <mark class="cv-trade"><b>even when</b> it can offer a quick and convincing answer.</mark></p>
+        <div class="cv-c__ask"><span>Ask it out loud</span><p>What if the greatest value of AI isn't its ability to answer our questions, but its ability to help us ask better ones?</p></div>
+        <details class="cv-c__why"><summary>Why we believe this</summary><p>The value of intelligence is not always in arriving at an answer. Sometimes it is in discovering a better question, encountering an unfamiliar perspective or realising that the problem could be approached entirely differently.</p></details>
+      </div>
+      <div class="cv-c__act"><button class="cv-hold" type="button" data-id="2"></button><div class="cv-tear" data-id="2"></div></div>
+    </section>
+
+    <div class="cv-tape" aria-hidden="true" style="--a:var(--c3);--ai:var(--k3)">
+      <div class="cv-tape__s"><span>The machine didn't decide. You did. • #NoAlibi • The machine didn't decide. You did. • #NoAlibi • The machine didn't decide. You did. • #NoAlibi • The machine didn't decide. You did. • #NoAlibi • The machine didn't decide. You did. • #NoAlibi • The machine didn't decide. You did. • #NoAlibi • </span></div>
+    </div>
+
+    <section class="cv-c" id="no-alibi" data-n="3" data-tag="#NoAlibi" style="--bg:var(--c3);--ink:var(--k3);--paper:var(--p3)">
+      <div class="cv-c__top"><span class="cv-c__num">03<i>/07</i></span><button class="cv-c__tag" type="button">#NoAlibi</button></div>
+      <p class="cv-c__call" data-lines="The machine didn't decide.|You did.">The machine didn't decide. You did.</p>
+      <h2 class="cv-c__head" data-wide="AI is not|an alibi." data-narrow="AI is|not an|alibi.">AI is not an alibi.</h2>
+      <div class="cv-c__body">
+        <p class="cv-c__belief">We believe we must remain meaningfully accountable for the decisions and consequences of AI, <mark class="cv-trade"><b>even as</b> it becomes increasingly capable of acting independently.</mark></p>
+        <div class="cv-c__ask"><span>Ask it out loud</span><p>If nobody can explain, challenge or take responsibility for a decision, should the system be allowed to make it?</p></div>
+        <details class="cv-c__why"><summary>Why we believe this</summary><p>The ability to delegate an action does not absolve us of responsibility for its outcome. Human accountability must be more than a nominal approval step; it requires the understanding, authority and ability to intervene.</p></details>
+      </div>
+      <div class="cv-c__act"><button class="cv-hold" type="button" data-id="3"></button><div class="cv-tear" data-id="3"></div></div>
+    </section>
+
+    <div class="cv-tape" aria-hidden="true" style="--a:var(--c4);--ai:var(--k4)">
+      <div class="cv-tape__s"><span>Help that hollows us out isn't help • #MoreAble • Help that hollows us out isn't help • #MoreAble • Help that hollows us out isn't help • #MoreAble • Help that hollows us out isn't help • #MoreAble • Help that hollows us out isn't help • #MoreAble • Help that hollows us out isn't help • #MoreAble • </span></div>
+    </div>
+
+    <section class="cv-c" id="more-able" data-n="4" data-tag="#MoreAble" style="--bg:var(--c4);--ink:var(--k4);--paper:var(--p4)">
+      <div class="cv-c__top"><span class="cv-c__num">04<i>/07</i></span><button class="cv-c__tag" type="button">#MoreAble</button></div>
+      <p class="cv-c__call" data-lines="Help that hollows us out|isn't help.">Help that hollows us out isn't help.</p>
+      <h2 class="cv-c__head" data-wide="Being helped should|leave us more able|to help ourselves." data-narrow="Being|helped|should leave|us more able|to help|ourselves.">Being helped should leave us more able to help ourselves.</h2>
+      <div class="cv-c__body">
+        <p class="cv-c__belief">We believe AI should strengthen our ability to think, learn and act independently, <mark class="cv-trade"><b>even when</b> it could accomplish the work on our behalf.</mark></p>
+        <div class="cv-c__ask"><span>Ask it out loud</span><p>After a year of using our product, what can a person do better without it?</p></div>
+        <details class="cv-c__why"><summary>Why we believe this</summary><p>Good AI should not only make us more capable in its presence. It should, where learning and judgement matter, leave us more capable in its absence. We should be deliberate about the abilities we choose to develop, retain or relinquish.</p></details>
+      </div>
+      <div class="cv-c__act"><button class="cv-hold" type="button" data-id="4"></button><div class="cv-tear" data-id="4"></div></div>
+    </section>
+
+    <div class="cv-tape" aria-hidden="true" style="--a:var(--c5);--ai:var(--k5)">
+      <div class="cv-tape__s"><span>Engagement is not care • #BackToEachOther • Engagement is not care • #BackToEachOther • Engagement is not care • #BackToEachOther • Engagement is not care • #BackToEachOther • Engagement is not care • #BackToEachOther • Engagement is not care • #BackToEachOther • </span></div>
+    </div>
+
+    <section class="cv-c" id="back-to-each-other" data-n="5" data-tag="#BackToEachOther" style="--bg:var(--c5);--ink:var(--k5);--paper:var(--p5)">
+      <div class="cv-c__top"><span class="cv-c__num">05<i>/07</i></span><button class="cv-c__tag" type="button">#BackToEachOther</button></div>
+      <p class="cv-c__call" data-lines="Engagement|is not care.">Engagement is not care.</p>
+      <h2 class="cv-c__head" data-wide="Good AI brings|us back to|each other." data-narrow="Good AI|brings us|back to|each other.">Good AI brings us back to each other.</h2>
+      <div class="cv-c__body">
+        <p class="cv-c__belief">We believe AI should create more possibilities for human connection, conversation and care, <mark class="cv-trade"><b>even as</b> it becomes increasingly capable of emulating them.</mark></p>
+        <div class="cv-c__ask"><span>Ask it out loud</span><p>Can we build AI experiences that are successful precisely because they get people off the product and back to one another?</p></div>
+        <details class="cv-c__why"><summary>Why we believe this</summary><p>Human conversation, care, companionship and connection are not simply functions to be optimised. They are valuable in themselves. AI should make these experiences more accessible, meaningful and abundant, rather than simply substituting for them.</p></details>
+      </div>
+      <div class="cv-c__act"><button class="cv-hold" type="button" data-id="5"></button><div class="cv-tear" data-id="5"></div></div>
+    </section>
+
+    <div class="cv-tape" aria-hidden="true" style="--a:var(--c6);--ai:var(--k6)">
+      <div class="cv-tape__s"><span>We are not throughput • #FasterIsNotAFuture • We are not throughput • #FasterIsNotAFuture • We are not throughput • #FasterIsNotAFuture • We are not throughput • #FasterIsNotAFuture • We are not throughput • #FasterIsNotAFuture • We are not throughput • #FasterIsNotAFuture • </span></div>
+    </div>
+
+    <section class="cv-c" id="faster-is-not-a-future" data-n="6" data-tag="#FasterIsNotAFuture" style="--bg:var(--c6);--ink:var(--k6);--paper:var(--p6)">
+      <div class="cv-c__top"><span class="cv-c__num">06<i>/07</i></span><button class="cv-c__tag" type="button">#FasterIsNotAFuture</button></div>
+      <p class="cv-c__call" data-lines="We are not|throughput.">We are not throughput.</p>
+      <h2 class="cv-c__head" data-wide="Faster is|not a future." data-narrow="Faster|is not a|future.">Faster is not a future.</h2>
+      <div class="cv-c__body">
+        <p class="cv-c__belief">We believe the success of AI must be measured by what people gain through its use, <mark class="cv-trade"><b>not merely</b> by the quality, quantity or speed of what they produce.</mark></p>
+        <div class="cv-c__ask"><span>Ask it out loud</span><p>Could an AI product be meeting every one of its KPIs while making the people who use it worse off?</p></div>
+        <details class="cv-c__why"><summary>Why we believe this</summary><p>Faster and more efficient output does not necessarily mean a better human outcome. We need richer definitions of success that account for how technology changes our understanding, abilities, relationships, confidence and agency over time.</p></details>
+      </div>
+      <div class="cv-c__act"><button class="cv-hold" type="button" data-id="6"></button><div class="cv-tear" data-id="6"></div></div>
+    </section>
+
+    <div class="cv-tape" aria-hidden="true" style="--a:var(--c7);--ai:var(--k7)">
+      <div class="cv-tape__s"><span>We are not an edge case • #BiggerThanData • We are not an edge case • #BiggerThanData • We are not an edge case • #BiggerThanData • We are not an edge case • #BiggerThanData • We are not an edge case • #BiggerThanData • We are not an edge case • #BiggerThanData • </span></div>
+    </div>
+
+    <section class="cv-c" id="bigger-than-data" data-n="7" data-tag="#BiggerThanData" style="--bg:var(--c7);--ink:var(--k7);--paper:var(--p7)">
+      <div class="cv-c__top"><span class="cv-c__num">07<i>/07</i></span><button class="cv-c__tag" type="button">#BiggerThanData</button></div>
+      <p class="cv-c__call" data-lines="We are not|an edge case.">We are not an edge case.</p>
+      <h2 class="cv-c__head" data-wide="The world is|bigger than its|training data." data-narrow="The world|is bigger|than its|training|data.">The world is bigger than its training data.</h2>
+      <div class="cv-c__body">
+        <p class="cv-c__belief">We believe we must actively seek out the voices, experiences and forms of knowledge that AI does not represent, <mark class="cv-trade"><b>even as</b> its answers appear increasingly comprehensive.</mark></p>
+        <div class="cv-c__ask"><span>Ask it out loud</span><p>Whose knowledge becomes invisible when AI becomes our default way of knowing things?</p></div>
+        <details class="cv-c__why"><summary>Why we believe this</summary><p>What AI produces is shaped by what it has been exposed to, how it has been trained and what it has been optimised for. Its fluency can conceal the absence of entire perspectives, cultures, communities and ways of understanding the world.</p></details>
+      </div>
+      <div class="cv-c__act"><button class="cv-hold" type="button" data-id="7"></button><div class="cv-tear" data-id="7"></div></div>
+    </section>
+
+    <div class="cv-tape" aria-hidden="true" style="--a:#F3F3F3;--ai:#111">
+      <div class="cv-tape__s"><span>All seven • Say it louder • All seven • Say it louder • All seven • Say it louder • All seven • Say it louder • All seven • Say it louder • All seven • Say it louder • </span></div>
+    </div>
+
+    <!-- ============ 3. All seven: the big stand, the wall, what's next ============ -->
+    <section class="cv-all" id="all-seven">
+      <h2 class="cv-all__head" data-wide="Stand by|all seven." data-narrow="Stand|by all|seven.">Stand by all seven.</h2>
+      <div class="cv-all__stand">
+        <button class="cv-hold cv-hold--all" type="button" data-id="all"></button>
+      </div>
+
+      <div class="cv-wall">
+        <h3 class="cv-wall__title">Take them with you. <span>Print them. Paste them up. Put them on the slide before the demo.</span></h3>
+        <div class="cv-wall__grid" id="cvWall"></div>
+        <button class="cv-wall__all" type="button" id="cvWallAll">Download all seven posters</button>
+      </div>
+    </section>
+
+    <section class="cv-next">
+      <p class="cv-next__lead">Believing it is the easy part. Next, we make it real in</p>
+      <ul class="cv-next__fronts">
+        <li style="--bg:var(--c1);--ink:var(--k1)">the models we build</li>
+        <li style="--bg:var(--c5);--ink:var(--k5)">the products we design</li>
+        <li style="--bg:var(--c6);--ink:var(--k6)">the ways we work</li>
+        <li style="--bg:var(--c2);--ink:var(--k2)">the institutions we lead</li>
+      </ul>
+      <div class="cv-next__cta">
+        <p class="cv-next__dare">Pick one. Gather your people. Argue about it. Build the proof.</p>
+        <div class="cv-next__btns">
+          <a class="cv-btn" href="community.html">Join the Conscious Builder Community</a>
+          <a class="cv-btn cv-btn--ghost" href="mailto:hello@flourishingfutures.io?subject=Seven%20convictions">Run a session with us</a>
+        </div>
+      </div>
+      <p class="cv-next__v"><b>v0.1</b> · December 2026 · A living body of work. Argue with it.</p>
+    </section>
+
+  </main>
+
+  <footer class="cv-foot">
+    <p>These seven convictions emerged from the third edition of the Conscious Builder Community, a gathering of designers, technologists and practitioners convened by the GovTech Innovation Office and Design Practice as part of Flourishing Futures. They are deliberately opinionated, but not prescriptive: a shared starting point rather than a finished set of principles or standards.</p>
+    <a class="cv-foot__home" href="index.html"><span class="cv-foot__logo" aria-hidden="true"></span><span>flourishingfutures.io</span></a>
+  </footer>
+
+  <p class="cv-live sr-only" aria-live="polite" id="cvLive"></p>
+
+  <script>
+    // Public tally: set tallyEndpoint to switch counting on (see js/convictions.js,
+    // "Tally"). Until then a stand is only remembered on this device.
+    window.FF_CONVICTIONS = { tallyEndpoint: null };
+  </script>
+  <script src="js/convictions.js?v=20261218e"></script>
+</body>
+</html>
