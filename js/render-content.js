@@ -134,6 +134,7 @@
     if (!deckStack || !streamInner) return;
 
     var sorted = items.slice().sort(function (a, b) {
+      if (!!a.pinned !== !!b.pinned) return a.pinned ? -1 : 1;
       if (a.date < b.date) return 1;
       if (a.date > b.date) return -1;
       return 0;

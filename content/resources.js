@@ -15,6 +15,8 @@
                             (not necessarily the programme's own stance)
                "Stories"  — reporting told through real people and places
     date     — "YYYY-MM-DD"; drives ordering (newest 3 → deck)
+    pinned   — optional true; sorts ahead of every dated entry on the
+               Insights page, so it leads the deck and the grid
     eyebrow  — optional small label above the title (deck cards default to
                "Featured" if omitted)
     body     — array of paragraph strings
@@ -26,6 +28,20 @@
 */
 window.SITE_CONTENT = window.SITE_CONTENT || {};
 window.SITE_CONTENT.resources = [
+  {
+    "title": "More Than Machines: Human Possibilities and a Future Worth Designing For",
+    "source": "Ryan Ho &amp; Philip Man, Flourishing Futures",
+    "category": "Opinions",
+    "date": "2026-12-14",
+    "pinned": true,
+    "eyebrow": "Our essay",
+    "body": [
+      "What if we were as ambitious about developing people as we are about developing machines? Our essay argues that AI's progress should also be measured by the progress of the people using it, and sets out what designing for human flourishing, not just the absence of harm, could look like."
+    ],
+    "cta": { "text": "Read", "href": "morethanmachines.html" },
+    "keywords": ["flourishing futures", "essay", "more than machines", "govtech", "innovation office", "singapore", "human possibilities", "human flourishing", "agency", "capability", "judgement", "design", "friction", "measurement", "ryan ho", "philip man"],
+    "image": { "src": "photos/essay-hero-table-1200.webp", "alt": "An illustration of twelve figures with Chinese zodiac animal heads gathered along a long table of vintage computers beneath a blossoming tree", "credit": "Yutong Liu / Better Images of AI / CC-BY 4.0" }
+  },
   {
     "title": "Black Box: The Chatbots – Life Raft",
     "source": "The Guardian",
