@@ -27,6 +27,114 @@
 window.SITE_CONTENT = window.SITE_CONTENT || {};
 window.SITE_CONTENT.resources = [
   {
+    "title": "Black Box: The Chatbots – Life Raft",
+    "source": "The Guardian",
+    "category": "Stories",
+    "date": "2026-12-31",
+    "body": [
+      "What does it mean to lean on a chatbot when life gets hard? Through two stories, a woman trying to leave a relationship and a man desperate to stop drinking, Michael Safi explores the new intimacy more than a billion people now share with AI, and what it means to trust a machine with our wellbeing."
+    ],
+    "cta": { "text": "Listen", "href": "https://www.theguardian.com/news/audio/2026/dec/31/black-box-the-chatbots-life-raft-podcast" },
+    "keywords": ["the guardian", "black box", "podcast", "audio", "michael safi", "chatbots", "ai companions", "emotional support", "wellbeing", "trust", "relationships", "addiction", "intimacy"],
+    "image": { "src": "photos/res-black-box-chatbots.webp", "alt": "A magenta, black and cream collage of a woman's face cut into strips, framed by striped spirals and fragments of chatbot text" }
+  },
+  {
+    "title": "12 Predictions for AI 2027",
+    "source": "MIT Media Lab",
+    "category": "Research",
+    "date": "2026-12-27",
+    "body": [
+      "What happens if AI gets smarter while we get lazier? The MIT group behind ImpactBench offers twelve provocations for the year ahead, from \"superstupidity\" and \"meaning risk\" to AI tutors that know when not to give the answer. They aren't forecasts, the authors stress, but a prompt to act while we can still shape things."
+    ],
+    "cta": { "text": "Read", "href": "https://www.media.mit.edu/projects/ai2027-prediction/overview/" },
+    "keywords": ["mit media lab", "cyborg psychology", "advancing humans with ai", "predictions", "2027", "forecasts", "cognitive offloading", "superstupidity", "meaning", "m-risk", "education", "ai tutors", "inequality", "future"],
+    "image": { "src": "photos/res-ai-2027.webp", "alt": "An illustration of a head in profile against a pink sun, its eye glowing as blocks break away from the back of its skull" }
+  },
+  {
+    "title": "The Guardian View on Facing the Challenges of AI: Time for a New Politics of the Human",
+    "source": "The Guardian",
+    "category": "Opinions",
+    "date": "2026-12-25",
+    "body": [
+      "When \"human-made\" needs saying out loud, what exactly are we defending? Looking ahead to 2027, this editorial traces a growing \"politics of the human\", from datacentre protests to Pope Leo's encyclical on AI, built on solidarity and care rather than limitless optimisation."
+    ],
+    "cta": { "text": "Read", "href": "https://www.theguardian.com/commentisfree/2026/dec/25/the-guardian-view-on-facing-the-challenges-of-ai-time-for-a-new-politics-of-the-human" },
+    "keywords": ["the guardian", "editorial", "politics of the human", "human-made", "protest", "datacentres", "solidarity", "care", "pope leo", "magnifica humanitas", "values", "2027"],
+    "image": { "src": "photos/res-politics-of-human.webp", "alt": "A young protester holds a cardboard placard above her head reading ‘Reprenons le contrôle de notre démocratie’ in colourful hand-painted letters" }
+  },
+  {
+    "title": "AI Is Threatening Human Agency. We Can Only Respond Together.",
+    "source": "Anya Kamenetz",
+    "category": "Opinions",
+    "date": "2026-12-24",
+    "body": [
+      "Is agency something we each have, or something we build together? Kamenetz argues it has always been relational, resting on shared structures of safety, learning and care, and that real agency needs real responses from other people, not algorithmic praise."
+    ],
+    "cta": { "text": "Read", "href": "https://thegoldenhour.substack.com/p/ai-is-threatening-human-agency" },
+    "keywords": ["anya kamenetz", "the golden hour", "substack", "agency", "human agency", "relationships", "community", "collective", "education", "children", "word of the year"],
+    "image": { "src": "photos/res-agency-together.webp", "alt": "A white outline of an open hand against a spray of deep red speckles on a white background" }
+  },
+  {
+    "title": "Less Frequent Use of AI for Schoolwork Linked to Higher Reading Scores",
+    "source": "UCL",
+    "category": "Research",
+    "date": "2026-12-22",
+    "body": [
+      "Does reaching for AI change how well teenagers read? Analysing PISA 2025 results for 12,470 pupils across England, Wales and Northern Ireland, researchers found those who used AI less, especially to summarise texts, tended to read better. It's a correlation, not a verdict, but a useful prompt about which struggles are worth keeping."
+    ],
+    "cta": { "text": "Read", "href": "https://www.ucl.ac.uk/news/2026/dec/less-frequent-use-ai-schoolwork-linked-higher-reading-scores" },
+    "keywords": ["ucl", "university of oxford", "pisa", "pisa 2025", "oecd", "reading", "schoolwork", "students", "teenagers", "summarising", "literacy", "education", "england", "wales", "northern ireland"],
+    "image": { "src": "photos/res-pisa-reading.webp", "alt": "Pupils at a long row of desktop computers whose screens show retinal-scanner graphics, beneath a bright rainbow data-wave and scattered pixel squares", "credit": "Kathryn Conrad / Better Images of AI / CC-BY 4.0" }
+  },
+  {
+    "title": "Asking for a Friend: AI and the Threat to Human Relationships",
+    "source": "Theos",
+    "category": "Research",
+    "date": "2026-12-17",
+    "body": [
+      "Can a companion that's always there make us worse at friendship? Drawing on the evidence and a Christian view of what it means to be human, this report argues sustained use deepens isolation, and calls for an end to deceptive design, investment in places where people meet, and choosing people over bots."
+    ],
+    "cta": { "text": "Read", "href": "https://www.theosthinktank.co.uk/research/2026/12/17/asking-for-a-friend-ai-and-the-threat-to-human-relationships" },
+    "keywords": ["theos", "think tank", "nathan mladin", "ai companions", "friendship", "relationships", "loneliness", "isolation", "deceptive design", "community", "regulation", "faith"],
+    "image": { "src": "photos/res-asking-for-a-friend.webp", "alt": "A flat illustration of a person waving at a smiling chatbot on a screen inside a glass cube, while another person outside waves at the closed door" }
+  },
+  {
+    "title": "‘Agency’: Merriam-Webster's 2026 Word of the Year",
+    "source": "Merriam-Webster",
+    "category": "Opinions",
+    "date": "2026-12-14",
+    "body": [
+      "A year ago the word was \"slop\". This year it's \"agency\", as AI agents learnt to act on our behalf and \"human agency\" became something people felt they had to defend. Read alongside Cambridge's choice of \"human\", it sums up the question at the heart of our work."
+    ],
+    "cta": { "text": "Read", "href": "https://www.merriam-webster.com/wordplay/word-of-the-year" },
+    "keywords": ["merriam-webster", "word of the year", "agency", "human agency", "ai agents", "agentic ai", "autonomy", "free will", "language", "dictionary"],
+    "image": { "src": "photos/res-word-agency.webp", "alt": "A lone figure walks down a glossy corridor towards a bright light, between towering walls of dark blocks streaked with orange light" }
+  },
+  {
+    "title": "What Half a Million People Want from AI",
+    "source": "Anthropic",
+    "category": "Research",
+    "date": "2026-12-10",
+    "body": [
+      "What do people actually want from AI? In nearly 500,000 interviews across 180 countries, safety and access topped the list, and 44% raised fears of leaning on it too much, most saying they'd already seen it happen. Jobs, friendships and the arts were what people most wanted AI to leave alone."
+    ],
+    "cta": { "text": "Read", "href": "https://www.anthropic.com/institute/your-thoughts-on-ai/analysis/" },
+    "keywords": ["anthropic", "claude", "interviews", "survey", "qualitative research", "public attitudes", "safety", "access", "over-reliance", "dependence", "global", "jobs", "friendship", "arts"],
+    "image": { "src": "photos/res-half-million.webp", "alt": "Rows of people drawn in grey dots on a cream background, standing, walking, carrying bags, using canes and a wheelchair" }
+  },
+  {
+    "title": "AI Agents and Interactions Between the Public and Public Authorities",
+    "source": "House of Lords Library",
+    "category": "Research",
+    "date": "2026-12-10",
+    "body": [
+      "What happens to public services when everyone has an agent that never gives up? This briefing documents an emerging \"AI clog\", with complaints and requests surging as AI makes them effortless to file, and asks how institutions can keep human judgement at the centre."
+    ],
+    "cta": { "text": "Read", "href": "https://lordslibrary.parliament.uk/ai-agents-and-interactions-between-the-public-and-public-authorities/" },
+    "keywords": ["house of lords library", "uk parliament", "ai agents", "agentic ai", "public services", "government", "ai clog", "complaints", "freedom of information", "foi", "nhs", "public sector", "human judgement"],
+    "image": { "src": "photos/res-ai-clog.webp", "alt": "A collage of green rabbits boxed in dotted squares beside information speech bubbles, over a lilac engraving criss-crossed by pastel network lines", "credit": "Marcin Wilkowski / Better Images of AI / CC-BY 4.0" }
+  },
+  {
     "title": "The Gulf Is Putting AI Models to the Test on Local Customs and Language",
     "source": "Rest of World",
     "category": "Stories",

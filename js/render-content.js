@@ -333,7 +333,7 @@
           '<h3 class="res-stream-card__title"><a href="' + href + '"' + target + '>' + item.title + '</a></h3>' +
           '<p class="res-stream-card__author">by ' + item.source + '</p>' +
           '<div class="res-stream-card__body">' + bodyHtml + '</div>' +
-          '<div><a class="btn btn--green" href="' + href + '"' + target + '>Read</a></div>' +
+          '<div><a class="btn btn--green" href="' + href + '"' + target + '>' + (item.cta.text || 'Read') + '</a></div>' +
         '</div>' +
       '</article>'
     );
