@@ -87,18 +87,6 @@ window.SITE_CONTENT.resources = [
     "image": { "src": "photos/res-pisa-reading.webp", "alt": "Pupils at a long row of desktop computers whose screens show retinal-scanner graphics, beneath a bright rainbow data-wave and scattered pixel squares", "credit": "Kathryn Conrad / Better Images of AI / CC-BY 4.0" }
   },
   {
-    "title": "Asking for a Friend: AI and the Threat to Human Relationships",
-    "source": "Theos",
-    "category": "Research",
-    "date": "2026-12-17",
-    "body": [
-      "Can a companion that's always there make us worse at friendship? Drawing on the evidence and a Christian view of what it means to be human, this report argues sustained use deepens isolation, and calls for an end to deceptive design, investment in places where people meet, and choosing people over bots."
-    ],
-    "cta": { "text": "Read", "href": "https://www.theosthinktank.co.uk/research/2026/12/17/asking-for-a-friend-ai-and-the-threat-to-human-relationships" },
-    "keywords": ["theos", "think tank", "nathan mladin", "ai companions", "friendship", "relationships", "loneliness", "isolation", "deceptive design", "community", "regulation", "faith"],
-    "image": { "src": "photos/res-asking-for-a-friend.webp", "alt": "A flat illustration of a person waving at a smiling chatbot on a screen inside a glass cube, while another person outside waves at the closed door" }
-  },
-  {
     "title": "‘Agency’: Merriam-Webster's 2026 Word of the Year",
     "source": "Merriam-Webster",
     "category": "Opinions",
